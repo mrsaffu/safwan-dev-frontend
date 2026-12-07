@@ -1,0 +1,523 @@
+.educationSection {
+  --edu-accent: #ffe500;
+  --edu-card-bg: rgba(8, 12, 13, 0.94);
+  --edu-border: rgba(148, 163, 184, 0.13);
+  --edu-text: #f5f6f7;
+  --edu-muted: #b5bdc6;
+
+  position: relative;
+  width: 100%;
+  padding: 8px 0 12px;
+  color: var(--edu-text);
+}
+
+/* MAIN TWO-COLUMN GRID */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 38px;
+  align-items: stretch;
+}
+
+/* EDUCATION AND CERTIFICATION COLUMNS */
+
+.educationColumn,
+.certificationColumn {
+  min-width: 0;
+}
+
+.educationColumn {
+  padding-right: 0;
+}
+
+.certificationColumn {
+  position: relative;
+  padding-left: 38px;
+}
+
+.certificationColumn::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(148, 163, 184, 0.22) 8%,
+    rgba(148, 163, 184, 0.22) 92%,
+    transparent
+  );
+}
+
+/* COLUMN HEADINGS */
+
+.columnHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 45px;
+  margin-bottom: 17px;
+}
+
+.headingGroup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.headingIcon {
+  flex-shrink: 0;
+  color: var(--edu-accent);
+  filter: drop-shadow(0 0 7px rgba(255, 229, 0, 0.12));
+}
+
+.columnTitle {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(21px, 2vw, 27px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+
+/* VIEW CERTIFICATES BUTTON */
+
+.viewButton {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 43px;
+  padding: 0 17px;
+  color: var(--edu-accent) !important;
+  background: rgba(255, 229, 0, 0.025) !important;
+  border: 1px solid rgba(255, 229, 0, 0.28) !important;
+  border-radius: 10px !important;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease;
+}
+
+.viewButton:hover {
+  background: rgba(255, 229, 0, 0.09) !important;
+  border-color: rgba(255, 229, 0, 0.65) !important;
+  transform: translateY(-2px);
+}
+
+/* EDUCATION LIST */
+
+.educationList,
+.certificationList {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+/* COMMON CARD SURFACE */
+
+.educationCard,
+.certificationCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(12, 17, 18, 0.98),
+    rgba(5, 9, 10, 0.98)
+  ) !important;
+  border: 1px solid var(--edu-border) !important;
+  border-radius: 11px !important;
+  transition:
+    border-color 250ms ease,
+    background 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.educationCard:hover,
+.certificationCard:hover {
+  border-color: rgba(255, 229, 0, 0.22) !important;
+  background: rgba(13, 18, 19, 0.98) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 9px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* EDUCATION CARDS */
+
+.educationCard {
+  gap: 20px;
+  min-height: 114px;
+  padding: 15px 20px;
+}
+
+.institutionLogo {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 14px rgba(255, 229, 0, 0.035);
+}
+
+.institutionLogo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  padding: 3px;
+}
+
+.institutionLogo span,
+.certificationLogo span {
+  font-size: 18px;
+  font-weight: 800;
+  color: #17212b;
+}
+
+.entryContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.entryTitle {
+  margin: 0;
+  color: #f5f6f7;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.15px;
+}
+
+.entrySubtitle {
+  margin: 4px 0 0;
+  color: #c1c8d0;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.5;
+}
+
+.entryMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 5px 0 0;
+  color: var(--edu-accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.metaDivider {
+  color: rgba(255, 229, 0, 0.65);
+}
+
+/* CERTIFICATION CARDS */
+
+.certificationCard {
+  gap: 17px;
+  min-height: 82px;
+  padding: 10px 17px;
+}
+
+.certificationLogo {
+  display: grid;
+  place-items: center;
+  width: 59px;
+  height: 59px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+}
+
+.certificationLogo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+}
+
+.certificationContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.certificationContent .entryTitle {
+  font-size: 14px;
+}
+
+.certificationContent .entrySubtitle {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+/* EXTERNAL CREDENTIAL LINK */
+
+.credentialLink {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  color: var(--edu-accent);
+  border-radius: 7px;
+  text-decoration: none;
+  transition:
+    color 200ms ease,
+    background 200ms ease,
+    transform 200ms ease;
+}
+
+.credentialLink:hover {
+  color: #fff;
+  background: rgba(255, 229, 0, 0.1);
+  transform: translate(2px, -2px);
+}
+
+/* BOTTOM SEPARATOR */
+
+.bottomDivider {
+  width: 100%;
+  height: 1px;
+  margin-top: 30px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12) 10%,
+    rgba(255, 255, 255, 0.12) 90%,
+    transparent
+  );
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .grid {
+    gap: 25px;
+  }
+
+  .certificationColumn {
+    padding-left: 25px;
+  }
+
+  .educationCard {
+    gap: 13px;
+    padding: 14px;
+  }
+
+  .institutionLogo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .entryTitle {
+    font-size: 13px;
+  }
+
+  .entrySubtitle {
+    font-size: 12px;
+  }
+
+  .entryMeta {
+    font-size: 11px;
+  }
+
+  .certificationCard {
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .certificationLogo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .certificationContent .entryTitle {
+    font-size: 12px;
+  }
+
+  .certificationContent .entrySubtitle {
+    font-size: 11px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .educationSection {
+    padding-top: 5px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .certificationColumn {
+    padding-left: 0;
+    padding-top: 25px;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+  }
+
+  .certificationColumn::before {
+    display: none;
+  }
+
+  .columnHeader {
+    margin-bottom: 15px;
+    min-height: 38px;
+  }
+
+  .headingGroup {
+    gap: 10px;
+  }
+
+  .headingIcon {
+    width: 29px;
+    height: 29px;
+  }
+
+  .columnTitle {
+    font-size: 22px;
+  }
+
+  .viewButton {
+    min-height: 37px;
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .educationList,
+  .certificationList {
+    gap: 11px;
+  }
+
+  .educationCard {
+    min-height: 95px;
+    gap: 13px;
+    padding: 12px;
+  }
+
+  .institutionLogo {
+    width: 57px;
+    height: 57px;
+  }
+
+  .entryTitle {
+    font-size: 13px;
+  }
+
+  .entrySubtitle {
+    font-size: 12px;
+  }
+
+  .entryMeta {
+    font-size: 11px;
+    gap: 8px;
+  }
+
+  .certificationCard {
+    min-height: 76px;
+    padding: 9px 12px;
+    gap: 12px;
+  }
+
+  .certificationLogo {
+    width: 49px;
+    height: 49px;
+  }
+
+  .certificationContent .entryTitle {
+    font-size: 12px;
+  }
+
+  .certificationContent .entrySubtitle {
+    font-size: 11px;
+  }
+
+  .credentialLink {
+    width: 30px;
+    height: 30px;
+  }
+
+  .bottomDivider {
+    margin-top: 25px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 400px) {
+  .columnTitle {
+    font-size: 19px;
+  }
+
+  .viewButton {
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .educationCard {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .institutionLogo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .entryTitle {
+    font-size: 12px;
+  }
+
+  .entrySubtitle {
+    font-size: 11px;
+  }
+
+  .certificationCard {
+    gap: 9px;
+    padding: 9px;
+  }
+
+  .certificationLogo {
+    width: 43px;
+    height: 43px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .educationCard,
+  .certificationCard,
+  .viewButton,
+  .credentialLink {
+    transition: none;
+  }
+
+  .educationCard:hover,
+  .certificationCard:hover,
+  .viewButton:hover,
+  .credentialLink:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,156 @@
+.filterSection {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: #080a09;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.container {
+  width: min(100% - 7%, 1400px);
+  min-height: 86px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  align-items: center;
+  gap: 30px;
+}
+
+.navigation {
+  min-width: 0;
+}
+
+.pills {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  overflow-x: auto;
+  padding: 10px 3px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pills::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  min-height: 55px;
+  padding: 0 29px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.025);
+  color: #e2e2e2;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 250ms ease,
+    background 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    transform 250ms ease;
+}
+
+.pill:hover:not(.pillActive) {
+  color: #ffe000;
+  border-color: rgba(255, 224, 0, 0.45);
+  background: rgba(255, 224, 0, 0.045);
+}
+
+.pill:active {
+  transform: scale(0.97);
+}
+
+.pillActive {
+  color: #111;
+  background: #ffe000;
+  border-color: #ffe000;
+  box-shadow: 0 0 20px rgba(255, 224, 0, 0.17);
+  font-weight: 700;
+}
+
+.pillActive:hover {
+  background: #ffe94a;
+  border-color: #ffe94a;
+}
+
+.quote {
+  justify-self: end;
+  width: 100%;
+  max-width: 250px;
+  padding: 10px 0;
+}
+
+.quote p {
+  margin: 0;
+  color: #d8d8d8;
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.55;
+  transform: rotate(-2deg);
+}
+
+.quote p span {
+  display: block;
+}
+
+.quoteLine {
+  display: block;
+  width: 90%;
+  height: 2px;
+  margin-top: 10px;
+  background: #ffe000;
+  transform: rotate(-6deg);
+  transform-origin: left center;
+}
+
+@media (max-width: 1100px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 15px;
+  }
+
+  .pill {
+    padding-inline: 21px;
+    min-height: 50px;
+    font-size: 13px;
+  }
+
+  .quote p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: calc(100% - 32px);
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-block: 8px 14px;
+  }
+
+  .pills {
+    gap: 9px;
+  }
+
+  .pill {
+    min-height: 43px;
+    padding-inline: 19px;
+    font-size: 12px;
+  }
+
+  .quote {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill {
+    transition: none;
+  }
+}

@@ -1,0 +1,997 @@
+.artwork {
+  --accent: #b8f36b;
+  --accent-rgb: 184, 243, 107;
+  position: relative;
+  width: 100%;
+  min-height: 310px;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  color: #f7fafb;
+  background: #080d12;
+  perspective: 1100px;
+  transform: translateZ(0);
+}
+.artwork::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(var(--accent-rgb), 0.15), transparent 48%),
+    linear-gradient(135deg, #080d12, #121b23 55%, #070b10);
+}
+.ambient {
+  position: absolute;
+  z-index: -1;
+  width: 48%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.22);
+  filter: blur(65px);
+  animation: ambientBreath 7s ease-in-out infinite alternate;
+}
+.noiseGrid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+  pointer-events: none;
+}
+.topMeta,
+.bottomMeta {
+  position: absolute;
+  z-index: 10;
+  left: 17px;
+  right: 17px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(235, 243, 245, 0.48);
+  font:
+    600 8px/1.2 ui-monospace,
+    monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.topMeta {
+  top: 15px;
+}
+.bottomMeta {
+  bottom: 14px;
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+.mern {
+  --accent: #73e6a1;
+  --accent-rgb: 115, 230, 161;
+}
+.node {
+  --accent: #7be47d;
+  --accent-rgb: 123, 228, 125;
+}
+.react {
+  --accent: #57d9ff;
+  --accent-rgb: 87, 217, 255;
+}
+.docker {
+  --accent: #38baff;
+  --accent-rgb: 56, 186, 255;
+}
+.ai {
+  --accent: #b69aff;
+  --accent-rgb: 182, 154, 255;
+}
+.career {
+  --accent: #f0c66d;
+  --accent-rgb: 240, 198, 109;
+}
+
+/* MERN: connected 4-part architecture */
+.mernScene {
+  position: relative;
+  width: min(94%, 560px);
+  height: 250px;
+}
+.mernHub {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: 118px;
+  height: 118px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(43, 65, 59, 0.94), rgba(9, 20, 18, 0.96));
+  box-shadow:
+    0 22px 45px rgba(0, 0, 0, 0.4),
+    inset 0 1px rgba(255, 255, 255, 0.18),
+    0 0 35px rgba(var(--accent-rgb), 0.12);
+  transform-style: preserve-3d;
+}
+.hubCore {
+  color: var(--accent);
+  filter: drop-shadow(0 0 12px rgba(var(--accent-rgb), 0.55));
+}
+.hubCore svg {
+  width: 36px;
+  height: 36px;
+}
+.mernHub > span {
+  font:
+    700 8px ui-monospace,
+    monospace;
+  letter-spacing: 0.15em;
+  color: #dcebe3;
+}
+.hubOrbit {
+  position: absolute;
+  inset: -13px;
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  border-radius: 29px;
+  transform: rotate(12deg);
+}
+.techBlock {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 112px;
+  padding: 11px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(34, 49, 48, 0.95), rgba(9, 17, 18, 0.93));
+  box-shadow:
+    0 13px 25px rgba(0, 0, 0, 0.3),
+    inset 0 1px rgba(255, 255, 255, 0.1);
+  color: #eaf5ef;
+  font-size: 10px;
+  font-weight: 700;
+}
+.techBlock svg {
+  width: 19px;
+  height: 19px;
+  color: var(--accent);
+}
+.techBlock i {
+  width: 5px;
+  height: 5px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 9px var(--accent);
+}
+.mongoBlock {
+  top: 8%;
+  left: 8%;
+}
+.expressBlock {
+  top: 8%;
+  right: 8%;
+}
+.reactBlock {
+  bottom: 13%;
+  left: 8%;
+}
+.nodeBlock {
+  bottom: 13%;
+  right: 8%;
+}
+.mernConnectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: visible;
+}
+.mernConnectors path {
+  fill: none;
+  stroke: rgba(var(--accent-rgb), 0.5);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 6;
+}
+.mernConnectors circle {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 5px var(--accent));
+}
+.sceneCaption {
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  transform: translateX(-50%);
+  width: 54%;
+  display: flex;
+  justify-content: space-between;
+  color: rgba(220, 241, 230, 0.4);
+  font:
+    7px ui-monospace,
+    monospace;
+  letter-spacing: 0.1em;
+}
+
+/* NODE: terminal-first backend composition */
+.nodeScene {
+  position: relative;
+  width: min(92%, 560px);
+  height: 255px;
+  display: grid;
+  place-items: center;
+}
+.terminalWindow {
+  position: relative;
+  z-index: 2;
+  width: 72%;
+  max-width: 390px;
+  min-width: 260px;
+  border: 1px solid rgba(139, 240, 146, 0.28);
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(14, 27, 22, 0.97), rgba(5, 13, 10, 0.97));
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.48),
+    0 0 36px rgba(123, 228, 125, 0.1);
+  transform: perspective(800px) rotateY(-8deg) rotateX(3deg);
+}
+.terminalBar {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 11px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.035);
+}
+.terminalBar > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff7777;
+}
+.terminalBar > span:nth-child(2) {
+  background: #f0c45e;
+}
+.terminalBar > span:nth-child(3) {
+  background: #7bdc8c;
+}
+.terminalBar b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: auto;
+  color: rgba(235, 247, 237, 0.58);
+  font:
+    8px ui-monospace,
+    monospace;
+  font-weight: 500;
+}
+.terminalBar i {
+  width: 18px;
+  height: 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.13);
+}
+.terminalBody {
+  padding: 15px 18px 12px;
+}
+.terminalBody p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 11px;
+  color: #dce9df;
+  font:
+    10px ui-monospace,
+    monospace;
+}
+.terminalBody em {
+  color: rgba(255, 255, 255, 0.24);
+  font-style: normal;
+  font-size: 8px;
+}
+.prompt {
+  color: #a6ef83;
+}
+.success {
+  color: #7de18b;
+}
+.terminalCursor i {
+  display: inline-block;
+  width: 6px;
+  height: 12px;
+  background: #8be98c;
+  animation: cursorBlink 1s steps(2, start) infinite;
+}
+.terminalFooter {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: rgba(230, 245, 232, 0.42);
+  font:
+    7px ui-monospace,
+    monospace;
+  letter-spacing: 0.1em;
+}
+.terminalFooter > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.liveDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #7ce58b;
+  box-shadow: 0 0 8px #7ce58b;
+}
+.nodeOrb {
+  position: absolute;
+  right: 1%;
+  top: 3%;
+  width: 80px;
+  height: 80px;
+  border: 1px dashed rgba(var(--accent-rgb), 0.5);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.nodeOrb > div {
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #254a2b, #0c1c10);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+  box-shadow: 0 0 25px rgba(var(--accent-rgb), 0.2);
+  color: var(--accent);
+}
+.nodeOrb svg {
+  width: 30px;
+  height: 30px;
+}
+.serverChip {
+  position: absolute;
+  left: 1%;
+  bottom: 10%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  border-radius: 7px;
+  background: rgba(9, 22, 13, 0.8);
+  font:
+    8px ui-monospace,
+    monospace;
+  color: #d8eadb;
+}
+.serverChip svg {
+  color: var(--accent);
+}
+.serverChip b {
+  color: var(--accent);
+  font-size: 7px;
+}
+.nodeCaption {
+  position: absolute;
+  right: 1%;
+  bottom: 11%;
+  color: rgba(220, 245, 222, 0.4);
+  font:
+    7px ui-monospace,
+    monospace;
+  letter-spacing: 0.13em;
+}
+
+/* REACT: orbiting component ecosystem */
+.reactScene {
+  position: relative;
+  width: min(94%, 560px);
+  height: 260px;
+  display: grid;
+  place-items: center;
+}
+.reactBackdropGrid {
+  position: absolute;
+  inset: 8% 14%;
+  border: 1px solid rgba(var(--accent-rgb), 0.13);
+  transform: skewY(-12deg) rotateX(58deg);
+}
+.reactOrbit {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  border: 1px solid rgba(var(--accent-rgb), 0.55);
+  border-radius: 50%;
+  transform-style: preserve-3d;
+}
+.reactOrbitA {
+  width: 210px;
+  height: 86px;
+  transform: translate(-50%, -50%) rotate(0deg) rotateX(62deg);
+}
+.reactOrbitB {
+  width: 210px;
+  height: 86px;
+  transform: translate(-50%, -50%) rotate(60deg) rotateX(62deg);
+}
+.reactOrbitC {
+  width: 210px;
+  height: 86px;
+  transform: translate(-50%, -50%) rotate(120deg) rotateX(62deg);
+}
+.reactCore {
+  position: relative;
+  z-index: 3;
+  width: 102px;
+  height: 102px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 3px;
+  border: 1px solid rgba(var(--accent-rgb), 0.48);
+  background: radial-gradient(
+    circle at 35% 25%,
+    rgba(69, 195, 240, 0.24),
+    rgba(8, 22, 32, 0.96) 70%
+  );
+  box-shadow:
+    0 0 45px rgba(var(--accent-rgb), 0.18),
+    inset 0 0 24px rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+}
+.reactCore svg {
+  width: 45px;
+  height: 45px;
+  filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), 0.5));
+}
+.reactCore span {
+  color: #dff8ff;
+  font:
+    700 8px ui-monospace,
+    monospace;
+  letter-spacing: 0.16em;
+}
+.componentCard {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background: rgba(12, 29, 39, 0.88);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+  color: #d9f6ff;
+  font-size: 8px;
+}
+.componentCard svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}
+.componentA {
+  top: 12%;
+  left: 10%;
+}
+.componentB {
+  top: 18%;
+  right: 8%;
+}
+.componentC {
+  bottom: 13%;
+  right: 13%;
+}
+.reactCaption {
+  position: absolute;
+  bottom: 1%;
+  color: rgba(220, 246, 255, 0.4);
+  font:
+    7px ui-monospace,
+    monospace;
+  letter-spacing: 0.17em;
+}
+
+/* DOCKER: isometric container stack */
+.dockerScene {
+  position: relative;
+  width: min(94%, 560px);
+  height: 260px;
+  display: grid;
+  place-items: center;
+}
+.dockerFloor {
+  position: absolute;
+  bottom: 10%;
+  width: 70%;
+  height: 35%;
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  transform: rotateX(65deg) rotateZ(-16deg);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.06), transparent);
+}
+.containerStack {
+  position: relative;
+  z-index: 3;
+  width: 230px;
+  height: 190px;
+  transform: rotate(-12deg) skewY(5deg);
+}
+.dockerContainer {
+  position: absolute;
+  width: 112px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  border: 1px solid rgba(155, 224, 255, 0.55);
+  background: linear-gradient(145deg, rgba(31, 130, 190, 0.9), rgba(8, 46, 79, 0.95));
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.25),
+    0 13px 20px rgba(0, 0, 0, 0.28);
+  color: #e4f7ff;
+}
+.dockerContainer::after {
+  content: '';
+  position: absolute;
+  inset: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 10px,
+    rgba(255, 255, 255, 0.1) 10px 12px
+  );
+}
+.dockerContainer svg {
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+}
+.dockerContainer span {
+  z-index: 1;
+  font:
+    7px ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+}
+.containerTop {
+  left: 59px;
+  top: 0;
+}
+.containerLeft {
+  left: 0;
+  top: 65px;
+}
+.containerRight {
+  right: 0;
+  top: 65px;
+}
+.containerBottom {
+  left: 59px;
+  bottom: 0;
+}
+.containerTop,
+.containerBottom {
+  background: linear-gradient(145deg, #237fb1, #10466e);
+}
+.containerLeft {
+  background: linear-gradient(145deg, #1c6c9d, #103b5e);
+}
+.containerRight {
+  background: linear-gradient(145deg, #258fc4, #104d79);
+}
+.deployPath {
+  position: absolute;
+  right: 4%;
+  top: 15%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.deployPath span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: pathPulse 1.8s infinite alternate;
+}
+.deployPath span:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.deployPath span:nth-child(3) {
+  animation-delay: 0.6s;
+}
+.deployPath span:nth-child(4) {
+  animation-delay: 0.9s;
+}
+.dockerLabel {
+  position: absolute;
+  left: 3%;
+  bottom: 13%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dockerLabel b {
+  color: #e4f7ff;
+  font-size: 15px;
+  letter-spacing: -0.04em;
+}
+.dockerLabel span {
+  color: rgba(220, 244, 255, 0.42);
+  font:
+    7px ui-monospace,
+    monospace;
+  letter-spacing: 0.1em;
+}
+.dockerStatus {
+  position: absolute;
+  right: 2%;
+  bottom: 14%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #b9eaff;
+  font:
+    7px ui-monospace,
+    monospace;
+}
+.dockerStatus svg {
+  color: var(--accent);
+}
+
+/* AI: neural network with pulsing nodes */
+.aiScene {
+  position: relative;
+  width: min(94%, 560px);
+  height: 260px;
+}
+.aiAura {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 180px;
+  height: 180px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.15);
+  filter: blur(32px);
+}
+.aiConnections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.aiConnections path {
+  fill: none;
+  stroke: rgba(var(--accent-rgb), 0.4);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 7;
+}
+.neuralNode {
+  position: absolute;
+  z-index: 2;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 13px var(--accent);
+}
+.aiBrain {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 48%;
+  width: 118px;
+  height: 128px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: 48% 48% 42% 42%;
+  background: linear-gradient(145deg, rgba(46, 34, 75, 0.94), rgba(12, 10, 25, 0.96));
+  box-shadow:
+    0 0 45px rgba(var(--accent-rgb), 0.2),
+    inset 0 0 24px rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+}
+.aiBrain > div svg {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), 0.6));
+}
+.aiBrain b {
+  color: #f2eaff;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+}
+.aiBrain span {
+  color: rgba(240, 231, 255, 0.5);
+  font:
+    6px ui-monospace,
+    monospace;
+  letter-spacing: 0.13em;
+}
+.aiTag {
+  position: absolute;
+  top: 10%;
+  right: 2%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #e6dcff;
+  font:
+    7px ui-monospace,
+    monospace;
+  letter-spacing: 0.1em;
+}
+.aiTag svg {
+  color: var(--accent);
+}
+.aiCaption {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(235, 222, 255, 0.42);
+  font:
+    7px ui-monospace,
+    monospace;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+/* CAREER: ascending milestones */
+.careerScene {
+  position: relative;
+  width: min(94%, 560px);
+  height: 260px;
+}
+.careerGlow {
+  position: absolute;
+  right: 16%;
+  top: 15%;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.15);
+  filter: blur(40px);
+}
+.growthSteps {
+  position: absolute;
+  left: 18%;
+  bottom: 20%;
+  width: 65%;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  transform: skewY(-8deg);
+}
+.growthStep {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 9px;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  background: linear-gradient(145deg, rgba(79, 65, 36, 0.92), rgba(22, 20, 15, 0.96));
+  box-shadow:
+    0 16px 28px rgba(0, 0, 0, 0.32),
+    inset 0 1px rgba(255, 255, 255, 0.13);
+  color: var(--accent);
+}
+.growthStep:nth-child(1) {
+  height: 45%;
+}
+.growthStep:nth-child(2) {
+  height: 70%;
+}
+.growthStep:nth-child(3) {
+  height: 100%;
+}
+.growthStep svg {
+  width: 25px;
+  height: 25px;
+}
+.growthStep span {
+  color: rgba(255, 244, 216, 0.45);
+  font:
+    7px ui-monospace,
+    monospace;
+}
+.careerPath {
+  position: absolute;
+  left: 20%;
+  bottom: 20%;
+  width: 63%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  transform: rotate(-19deg);
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.7);
+}
+.careerMilestone {
+  position: absolute;
+  right: 7%;
+  top: 13%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  border-radius: 7px;
+  background: rgba(25, 23, 16, 0.8);
+  color: #f7e9c5;
+  font:
+    7px ui-monospace,
+    monospace;
+  letter-spacing: 0.1em;
+}
+.careerMilestone svg {
+  width: 13px;
+  height: 13px;
+  color: var(--accent);
+}
+.careerHeading {
+  position: absolute;
+  left: 4%;
+  top: 16%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.careerHeading b {
+  color: #fff1cc;
+  font-size: 28px;
+  letter-spacing: -0.07em;
+}
+.careerHeading span {
+  color: rgba(255, 239, 201, 0.48);
+  font:
+    7px ui-monospace,
+    monospace;
+  letter-spacing: 0.1em;
+}
+.careerCaption {
+  position: absolute;
+  right: 5%;
+  bottom: 12%;
+  color: rgba(255, 239, 201, 0.42);
+  font:
+    7px ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+}
+
+.compact {
+  min-height: 125px;
+}
+.compact .topMeta,
+.compact .bottomMeta,
+.compact .sceneCaption,
+.compact .nodeCaption,
+.compact .reactCaption,
+.compact .aiCaption,
+.compact .careerCaption {
+  display: none;
+}
+.compact .mernScene,
+.compact .nodeScene,
+.compact .reactScene,
+.compact .dockerScene,
+.compact .aiScene,
+.compact .careerScene {
+  transform: scale(0.76);
+}
+.compact .terminalWindow {
+  min-width: 230px;
+}
+.compact .componentCard,
+.compact .serverChip,
+.compact .dockerStatus,
+.compact .aiTag,
+.compact .careerMilestone {
+  display: none;
+}
+
+@keyframes ambientBreath {
+  from {
+    transform: scale(0.86);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+}
+@keyframes cursorBlink {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pathPulse {
+  from {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@media (max-width: 600px) {
+  .artwork {
+    min-height: 245px;
+  }
+  .topMeta,
+  .bottomMeta {
+    left: 10px;
+    right: 10px;
+    font-size: 6px;
+  }
+  .mernScene,
+  .reactScene,
+  .dockerScene,
+  .aiScene,
+  .careerScene,
+  .nodeScene {
+    transform: scale(0.88);
+    width: 110%;
+  }
+  .techBlock {
+    min-width: 95px;
+    padding: 8px;
+    font-size: 8px;
+  }
+  .mernHub {
+    width: 94px;
+    height: 94px;
+  }
+  .terminalWindow {
+    width: 82%;
+    min-width: 230px;
+  }
+  .nodeOrb {
+    width: 58px;
+    height: 58px;
+    right: -1%;
+  }
+  .nodeOrb > div {
+    width: 40px;
+    height: 40px;
+  }
+  .growthSteps {
+    left: 15%;
+    width: 75%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient,
+  .terminalCursor i,
+  .deployPath span {
+    animation: none !important;
+  }
+}

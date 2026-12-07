@@ -1,0 +1,400 @@
+/* ==========================================
+   MAIN CTA BANNER
+========================================== */
+
+.banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  min-height: 106px;
+  padding: 16px 29px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 5% 50%, rgba(245, 223, 32, 0.105), transparent 33%),
+    linear-gradient(110deg, rgba(17, 19, 13, 0.98), rgba(7, 11, 11, 0.98));
+  border: 1px solid rgba(245, 223, 32, 0.32);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 30px rgba(245, 223, 32, 0.018),
+    0 7px 24px rgba(0, 0, 0, 0.18);
+}
+
+/* Decorative yellow glow */
+
+.banner::before {
+  position: absolute;
+  top: -85px;
+  left: -55px;
+  width: 190px;
+  height: 190px;
+  background: rgba(245, 223, 32, 0.055);
+  filter: blur(45px);
+  border-radius: 50%;
+  pointer-events: none;
+  content: '';
+}
+
+/* ==========================================
+   LEFT ICON RAIL
+========================================== */
+
+.iconRail {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  min-width: 0;
+  border-right: 1px solid rgba(245, 223, 32, 0.27);
+}
+
+.iconWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  color: #f5df20;
+}
+
+.rocketIcon {
+  width: 53px;
+  height: 53px;
+  stroke-width: 1.7;
+  transform: rotate(-9deg);
+  filter: drop-shadow(0 0 9px rgba(245, 223, 32, 0.16));
+  transition:
+    transform 350ms ease,
+    filter 350ms ease;
+}
+
+.banner:hover .rocketIcon {
+  transform: translateY(-3px) rotate(-15deg);
+  filter: drop-shadow(0 0 13px rgba(245, 223, 32, 0.35));
+}
+
+/* ==========================================
+   CENTER CONTENT
+========================================== */
+
+.copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: #f5df20;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 4px;
+  color: #f5f6f7;
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.subtitle {
+  margin: 0;
+  color: #b9c2c6;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   OPTIONAL CHECKLIST
+========================================== */
+
+.checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 18px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklistItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #bac2c5;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.checkIcon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: #f5df20;
+}
+
+/* ==========================================
+   RIGHT ACTION
+========================================== */
+
+.actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-width: 177px;
+  min-height: 57px;
+  padding: 0 23px;
+  color: #11120a;
+  background: linear-gradient(110deg, #ffe82a, #f5dc13);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 11px;
+  box-shadow:
+    0 4px 16px rgba(245, 223, 32, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 250ms ease,
+    background 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  background: #ffed49;
+  box-shadow:
+    0 7px 22px rgba(245, 223, 32, 0.23),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.buttonArrow {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke-width: 2.2;
+  transition: transform 250ms ease;
+}
+
+.button:hover .buttonArrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   OPTIONAL EMAIL ACTION
+========================================== */
+
+.emailRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px 8px;
+  color: #aab3b7;
+  font-size: 11px;
+}
+
+.emailLabel {
+  color: #899397;
+}
+
+.emailLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #f5df20;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.emailLink svg {
+  width: 13px;
+  height: 13px;
+}
+
+.emailLink:hover {
+  color: #fff19a;
+}
+
+/* ==========================================
+   LAPTOP
+========================================== */
+
+@media (max-width: 900px) {
+  .banner {
+    grid-template-columns: 70px minmax(0, 1fr) auto;
+    gap: 18px;
+    padding: 15px 19px;
+  }
+
+  .iconWrapper {
+    width: 57px;
+    height: 57px;
+  }
+
+  .rocketIcon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .button {
+    min-width: 150px;
+    min-height: 52px;
+    padding-inline: 17px;
+    font-size: 13px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 700px) {
+  .banner {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 17px;
+    padding: 19px;
+  }
+
+  .iconRail {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .copy {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .actions {
+    grid-row: 2;
+    grid-column: 2;
+    align-items: flex-start;
+  }
+
+  .button {
+    min-width: 165px;
+  }
+
+  .checklist {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .banner {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    padding: 19px;
+    border-radius: 11px;
+  }
+
+  .iconRail {
+    grid-row: auto;
+    grid-column: auto;
+    justify-content: flex-start;
+    align-self: auto;
+    min-height: auto;
+    border-right: 0;
+  }
+
+  .iconWrapper {
+    width: 48px;
+    height: 48px;
+  }
+
+  .rocketIcon {
+    width: 43px;
+    height: 43px;
+  }
+
+  .copy {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    margin-bottom: 7px;
+  }
+
+  .title {
+    font-size: 21px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+  .actions {
+    grid-row: auto;
+    grid-column: auto;
+    align-items: stretch;
+    width: 100%;
+    margin-top: 5px;
+  }
+
+  .button {
+    width: 100%;
+    min-height: 49px;
+  }
+
+  .emailRow {
+    justify-content: center;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .rocketIcon,
+  .button,
+  .buttonArrow {
+    transition: none;
+  }
+
+  .banner:hover .rocketIcon,
+  .button:hover,
+  .button:hover .buttonArrow {
+    transform: none;
+  }
+}

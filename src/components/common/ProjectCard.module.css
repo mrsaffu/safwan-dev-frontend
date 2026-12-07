@@ -1,0 +1,173 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+
+.thumbnail {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex: 0 0 auto;
+  background: linear-gradient(
+    135deg,
+    var(--color-surface-elevated) 0%,
+    var(--color-background-secondary) 100%
+  );
+  border-bottom: 1px solid var(--color-border);
+}
+
+.thumbnailImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--transition-slow);
+}
+
+.card:hover .thumbnailImage {
+  transform: scale(1.035);
+}
+
+.thumbnailInitial {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border: 1px solid rgba(255, 193, 7, 0.28);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255, 193, 7, 0.14), rgba(255, 193, 7, 0.025));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-accent);
+  transition: transform var(--transition-slow);
+}
+
+.card:hover .thumbnailInitial {
+  transform: scale(1.08);
+}
+
+.featuredBadge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+}
+
+.externalIcon {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-accent);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(14px, 1.5vw, 18px);
+}
+
+.category {
+  margin: 0;
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+}
+
+.title {
+  display: -webkit-box;
+  min-height: 2.6em;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.3;
+  transition: color var(--transition-fast);
+}
+
+.card:hover .title {
+  color: var(--color-accent);
+}
+
+.description {
+  display: -webkit-box;
+  min-height: 4.35em;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+}
+
+.techRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+  overflow: hidden;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  margin-top: 4px;
+  padding-top: 4px;
+}
+
+.link svg {
+  transition: transform var(--transition-fast);
+}
+
+.card:hover .link svg {
+  transform: translateX(3px);
+}
+
+@media (max-width: 600px) {
+  .thumbnailInitial {
+    width: 62px;
+    height: 62px;
+    border-radius: 17px;
+  }
+
+  .body {
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumbnailImage,
+  .thumbnailInitial,
+  .link svg {
+    transition: none;
+  }
+}
