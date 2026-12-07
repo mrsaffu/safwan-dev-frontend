@@ -1,138 +1,173 @@
-# Safwan Ahmad — Portfolio
+# Safwan Portfolio Frontend
 
-Production-ready full-stack personal portfolio for **Safwan Ahmad**, Full-Stack
-Developer (Delhi, India). Built as a public, read-only application — no
-login, signup, authentication, or admin dashboard.
+React and Vite single-page application for Safwan Ahmad’s public portfolio. It renders portfolio pages, reads content from the companion REST API, and submits contact messages to that API.
 
-> **Status:** Portfolio pages and the static-data REST API are implemented.
-> Vercel deployment configuration and production verification are documented.
+This describes the implementation currently in this repository. See [FRONTEND_DOCUMENTATION.md](./FRONTEND_DOCUMENTATION.md) for detailed architecture, API contracts, and operational notes.
 
-## Tech Stack
+## Features
 
-**Frontend:** React, JSX, Vite, React Router, feature-based architecture,
-Framer Motion (animation, added Phase 2), Tailwind-style design tokens
-(added Phase 2).
+- Home, About, Services, Projects, Experience, Skills, Education, Certifications, Blog, and Contact pages.
+- Service, project, and article detail routes.
+- Backend-backed project/blog search and filters.
+- Contact form with client-side validation, honeypot field, status feedback, and email fallback.
+- Dark/light theme saved in browser storage; first visit follows system preference.
+- Lazy-loaded routes, page transitions, responsive layouts, and reduced-motion support.
+- Reusable UI, layout, animation, and content components.
 
-**Backend:** Node.js, Express.js, REST API under `/api/v1`, centralized error
-handling, security middleware, and rate limiting. Portfolio content currently
-comes from static data modules; MongoDB is not required. The contact endpoint
-uses Nodemailer for email delivery.
+This is a public portfolio site. There is no login, protected route, account, or admin UI.
 
-## Project Structure
+## Technology
 
-```
-root/
-├── frontend/               React + Vite application
-│   ├── src/
-│   │   ├── app/             Root app shell
-│   │   ├── assets/          Static assets
-│   │   ├── components/      Shared, reusable, presentational components
-│   │   │   ├── ui/          Button, Card, Badge, Modal, etc.
-│   │   │   ├── layout/      Navbar, Footer, PageContainer
-│   │   │   ├── animation/   FadeIn, Stagger, PageTransition wrappers
-│   │   │   └── common/      StatCard, Timeline, LoadingState, etc.
-│   │   ├── features/        One folder per page/domain (home, about, ...)
-│   │   ├── hooks/           Shared React hooks
-│   │   ├── lib/              Small internal libraries/helpers
-│   │   ├── services/api/    Centralized API modules (no fetch in components)
-│   │   ├── routes/          Route definitions
-│   │   ├── styles/          Global styles & design tokens
-│   │   └── utils/           Pure utility functions
-│   └── public/
-│
-├── backend/                 Node.js + Express API
-│   ├── src/
-│   │   ├── config/          Env config, DB connection (Phase 3)
-│   │   ├── controllers/     Thin request handlers
-│   │   ├── middleware/      Security, error handling, rate limiting
-│   │   ├── models/          Mongoose schemas
-│   │   ├── routes/          Versioned API routes
-│   │   ├── services/        Business logic
-│   │   ├── validators/      Request validation schemas
-│   │   ├── utils/           ApiError, asyncHandler, response helpers
-│   │   ├── app.js           Express app definition
-│   │   └── server.js        Process entry point
-│   └── tests/
-│
-├── .env.example              Documents every environment variable
-├── .gitignore
-└── package.json              Root scripts (dev, build, lint)
+| Area             | Implementation                                    |
+| ---------------- | ------------------------------------------------- |
+| UI               | React 18, JSX                                     |
+| Build/dev server | Vite 5                                            |
+| Routing          | React Router 6                                    |
+| Animation        | Framer Motion                                     |
+| Icons            | lucide-react, react-icons                         |
+| Styling          | CSS Modules, global CSS, CSS custom properties    |
+| HTTP             | Native browser `fetch` behind a shared API client |
+| Hosting          | Vercel static deployment and SPA rewrite          |
+
+The frontend does not use Redux, Axios, Tailwind, server-side rendering, or a frontend database. State uses React state and context.
+
+## Architecture and folders
+
+```text
+frontend/
+├── public/                 Static files served as-is (currently empty)
+├── src/
+│   ├── app/                App shell and theme context
+│   ├── assets/              Imported images and project artwork
+│   ├── components/
+│   │   ├── animation/       Motion wrappers and transition variants
+│   │   ├── common/          Reusable cards, content, and status UI
+│   │   ├── layout/          Navbar, footer, sections, navigation helpers
+│   │   └── ui/              Inputs, buttons, cards, modal, icons
+│   ├── config/              Public contact information
+│   ├── features/            Page features and their sections
+│   ├── hooks/               API, theme, and reduced-motion hooks
+│   ├── routes/              Route table and not-found page
+│   ├── services/api/        Shared API client and endpoint modules
+│   └── styles/              Global styles and design tokens
+├── index.html               Static metadata and early theme setup
+├── vite.config.js           Dev proxy, server, and build settings
+├── vercel.json              SPA fallback, headers, asset cache policy
+└── package.json             Frontend scripts and dependencies
 ```
 
-## Prerequisites
+Feature folders are `home`, `about`, `services`, `projects`, `experience`, `skills`, `education`, `certifications`, `blog`, and `contact`. Feature sections and CSS Modules live alongside page components.
 
-- Node.js 24.x (the configured deployment runtime)
-- npm ≥ 9
-- SMTP credentials if the contact form should send messages
+## Prerequisites and setup
 
-## Installation
+- Node.js **24.x** and npm.
+- Access to the companion backend for API-driven content and contact submissions.
+
+From this directory:
 
 ```bash
-npm run install:all
-```
-
-This installs root, `frontend/`, and `backend/` dependencies.
-
-## Environment Variables
-
-Copy `.env.example` to `frontend/.env` (for `VITE_*` keys) and `backend/.env`
-(for everything else), then fill in real values. Never commit either `.env`
-file — both are ignored by `.gitignore`.
-
-## Development
-
-Run both frontend and backend together from the root:
-
-```bash
+npm install
 npm run dev
 ```
 
-Or individually:
+Vite serves the app at [http://localhost:5173](http://localhost:5173). During development, `/api/*` is proxied to `http://127.0.0.1:5000`; start the backend there too.
 
-```bash
-npm run dev:frontend   # Vite dev server → http://localhost:5173
-npm run dev:backend    # Express dev server (nodemon) → http://localhost:5000
+## Environment configuration
+
+| Variable            | Purpose                                                                  | Default   | Example                          |
+| ------------------- | ------------------------------------------------------------------------ | --------- | -------------------------------- |
+| `VITE_API_BASE_URL` | Backend API base URL; endpoint modules append paths such as `/projects`. | `/api/v1` | `https://api.example.com/api/v1` |
+
+The default relative path uses the Vite proxy. For a different local API, create `.env.local`:
+
+```dotenv
+VITE_API_BASE_URL=http://localhost:5000/api/v1
 ```
 
-## Build
+For production, use the backend HTTPS origin plus `/api/v1`, without a trailing slash, then redeploy. Vite embeds `VITE_*` values in browser JavaScript: they are public configuration, never secrets. Do not put SMTP passwords or private API keys in the frontend.
 
-```bash
-npm run build           # Builds the frontend for production
-npm run start:backend   # Starts the backend in production mode
-```
+## Commands
 
-## Linting & Formatting
+Run from the frontend directory:
 
-```bash
-npm run lint
-npm run format
-```
+| Command           | Description                                                                      |
+| ----------------- | -------------------------------------------------------------------------------- |
+| `npm run dev`     | Start Vite on port 5173.                                                         |
+| `npm run build`   | Build production assets into `dist/`.                                            |
+| `npm run preview` | Preview a build locally on port 4173.                                            |
+| `npm run lint`    | Run ESLint with zero warnings allowed.                                           |
+| `npm run format`  | Format JS/JSX/CSS/Markdown under `src/`; it does not format root Markdown files. |
 
-## API Overview
+This package has no frontend test script or frontend test suite.
 
-All endpoints are versioned under `/api/v1` and return a consistent
-envelope:
+## Routes and API overview
 
-```json
-{ "success": true, "data": {}, "message": "Success", "meta": {} }
-```
+The app uses client-side React Router. Vercel’s rewrite serves the SPA entry for direct visits and refreshes.
 
-Full endpoint list, database models, and API contracts are documented as
-each corresponding phase (3 and onward) is implemented.
+| Browser route     | Page           | API requests (relative to `/api/v1`) |
+| ----------------- | -------------- | ------------------------------------ |
+| `/`               | Home           | `GET /portfolio`                     |
+| `/about`          | About          | `GET /about`                         |
+| `/services`       | Services       | `GET /services`                      |
+| `/services/:slug` | Service detail | `GET /services/:slug`                |
+| `/projects`       | Projects       | `GET /projects?category=&search=`    |
+| `/projects/:slug` | Project detail | `GET /projects/:slug`                |
+| `/experience`     | Experience     | `GET /experience`                    |
+| `/skills`         | Skills         | `GET /skills`                        |
+| `/education`      | Education      | `GET /education`                     |
+| `/certifications` | Certifications | `GET /certifications`                |
+| `/blog`           | Blog listing   | `GET /blogs?category=&search=`       |
+| `/blog/:slug`     | Article        | `GET /blogs/:slug`                   |
+| `/contact`        | Contact        | `POST /contact`                      |
 
-## Implemented sections
+Category and search values are optional. “All Projects” and “All Posts” are omitted. Pagination is not exposed. Detailed request/response contracts are in [FRONTEND_DOCUMENTATION.md](./FRONTEND_DOCUMENTATION.md#api-integration).
 
-The site includes Home, About, Services, Projects, Experience, Skills,
-Education, Certifications, Blog, and Contact pages. The API serves read-only
-portfolio data and accepts validated contact form submissions. Deployment
-instructions and the current production checks are in
-[docs/DEPLOYMENT_VERCEL.md](docs/DEPLOYMENT_VERCEL.md).
+## Data, errors, and authentication
 
-## Deployment
+Feature API modules call the shared `fetch` client. Network failures and non-2xx responses become `ApiClientError` instances. The `useApi` hook manages loading, data, error, and retry state; pages display their own loading, empty, and error UI.
 
-The frontend and Express API deploy as two Vercel projects from this repository.
-Follow [the Vercel deployment guide](docs/DEPLOYMENT_VERCEL.md) for project
-settings, environment variables, domain setup, and production verification.
+Successful API responses use `{ success, data, message, meta }`; the frontend unwraps `data` when present. There is no login or authorization: the app sends no JWT, session cookie, or authorization header. The backend must validate contact requests and enforce its own abuse controls.
 
-The current portfolio data is static and does not require MongoDB. The contact
-form needs valid SMTP credentials configured as backend environment variables.
+## Deployment to Vercel
+
+The frontend is a static Vite build; deploy the REST API separately.
+
+1. In the workspace’s split-project setup, set Vercel’s frontend root directory to `frontend`. If this is a standalone repository, set the root to `.`.
+2. Use the Vite preset, build command `npm run build`, output directory `dist`, and Node.js `24.x` for install/build.
+3. Set Production `VITE_API_BASE_URL=https://<backend-domain>/api/v1`.
+4. Allow the exact frontend origin in backend CORS configuration.
+5. Redeploy after changing environment variables.
+
+[vercel.json](./vercel.json) rewrites app paths to `/index.html`, sets browser security headers, and applies a one-year immutable cache policy to `/assets/*`. No frontend server process runs after deployment.
+
+## Security and accessibility
+
+- Browser bundles and `VITE_*` values are public. Store credentials only in the backend.
+- Client-side validation is for usability, not a security boundary. The backend must validate and rate-limit submissions.
+- Configured headers include `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, and `Permissions-Policy`. No Content Security Policy is configured in `vercel.json`.
+- Theme and saved-article preferences use browser `localStorage`, not a server session.
+- Technology logos load from the Simple Icons CDN.
+- Source includes form labels, focus styles, status announcements, mobile-menu keyboard handling, and reduced-motion behavior. This is not a formal accessibility audit.
+
+## Known gaps
+
+- Home links to `/resume.pdf`, but `public/resume.pdf` is absent. Add the asset or update/remove the link.
+- Newsletter submission only displays a local “sign-up will open soon” message; no subscription is stored or sent.
+- `src/main.jsx` displays runtime error details and available stack traces in a full-screen overlay in all builds. Gate diagnostics to development and use a safe production error UI.
+- Title and description metadata are static in `index.html`; there is no per-route metadata.
+- No frontend tests are configured.
+- Vercel headers do not include a Content Security Policy.
+
+## Troubleshooting
+
+| Symptom                                        | Check                                                                                                         |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Production requests target the frontend domain | Set Production `VITE_API_BASE_URL` to the API origin ending in `/api/v1`, then redeploy.                      |
+| Browser shows a CORS error                     | Allow the exact frontend origin in backend CORS configuration.                                                |
+| Local API calls fail                           | Confirm the API listens on `127.0.0.1:5000`, or set the local API base; restart Vite after env changes.       |
+| Refresh on a nested route returns 404          | Confirm Vercel uses this folder’s `vercel.json` and `dist` output.                                            |
+| Contact submission fails                       | Inspect the Network response and backend logs/configuration; use the direct email fallback shown by the form. |
+| Resume link returns 404                        | The PDF is absent from `public/`.                                                                             |
+| Theme does not persist                         | Browser storage may be disabled; theme still works for the current session.                                   |
+
+See [FRONTEND_DOCUMENTATION.md](./FRONTEND_DOCUMENTATION.md) for implementation-level guidance.
