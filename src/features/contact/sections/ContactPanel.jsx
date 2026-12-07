@@ -16,8 +16,8 @@ import Textarea from '../../../components/ui/Textarea';
 import { submitContactMessage } from '../../../services/api/contactApi';
 import styles from './ContactPanel.module.css';
 
-const PHONE_DISPLAY = '+91 98765 43210';
-const PHONE_VALUE = '+919876543210';
+const PHONE_DISPLAY = '+91 95469 48075';
+const PHONE_VALUE = '+919546948075';
 
 const CONTACT_ITEMS = [
   {
@@ -100,9 +100,7 @@ function ContactItem({ item, onCopy, copied }) {
   return (
     <article className={styles.contactItem}>
       <span
-        className={`${styles.contactIcon} ${
-          item.social ? styles[item.social] : ''
-        }`}
+        className={`${styles.contactIcon} ${item.social ? styles[item.social] : ''}`}
         aria-hidden="true"
       >
         <Icon size={25} strokeWidth={1.9} />
@@ -229,7 +227,12 @@ function ContactPanel() {
             <p>Fill out the form below and I&apos;ll get back to you soon.</p>
           </div>
         </div>
-        <form id="contact-form" className={styles.form} onSubmit={handleSubmit} noValidate>
+        <form
+          id="contact-form"
+          className={styles.form}
+          onSubmit={handleSubmit}
+          noValidate
+        >
           <div className={styles.formGrid}>
             <Input
               id="name"
@@ -298,7 +301,11 @@ function ContactPanel() {
           <button className={styles.submitButton} type="submit" disabled={isSubmitting}>
             <Send size={17} aria-hidden="true" />
             <span>{isSubmitting ? 'Sending…' : 'Send Message'}</span>
-            {!isSubmitting && <span className={styles.submitArrow} aria-hidden="true">→</span>}
+            {!isSubmitting && (
+              <span className={styles.submitArrow} aria-hidden="true">
+                →
+              </span>
+            )}
           </button>
           {status && (
             <div
