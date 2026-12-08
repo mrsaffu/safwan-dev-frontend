@@ -1,0 +1,1 @@
+import{a as o}from"./client-DObmibLP.js";function n({category:t,search:e}={}){const r=new URLSearchParams;t&&t!=="All Projects"&&r.set("category",t),e&&r.set("search",e);const s=r.toString();return o(`/projects${s?`?${s}`:""}`)}function c(t){return o(`/projects/${t}`)}export{c as a,n as g};

@@ -152,6 +152,290 @@
   transform: translateX(3px);
 }
 
+/* Compact project listing cards used on the Projects page. */
+.card.variant-listing {
+  position: relative;
+  border: 1px solid rgba(255, 220, 0, 0.19);
+  border-radius: 13px;
+  background: linear-gradient(150deg, #111211, #0a0b0b 78%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.card.variant-listing:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 220, 0, 0.48);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.35),
+    0 0 23px rgba(255, 220, 0, 0.055);
+}
+
+.variant-listing .thumbnail {
+  width: calc(100% - 10px);
+  margin: 5px 5px 0;
+  aspect-ratio: 2.08 / 1;
+  border: 0;
+  border-radius: 9px;
+}
+
+.variant-listing .featuredBadge {
+  top: 9px;
+  left: 9px;
+  padding: 4px 9px;
+  font-size: 10px;
+}
+
+.variant-listing .externalIcon {
+  top: 9px;
+  right: 9px;
+  width: 25px;
+  height: 25px;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(5, 7, 8, 0.82);
+  color: #fff;
+}
+
+.variant-listing .body {
+  gap: 5px;
+  padding: 10px 12px 11px;
+}
+
+.variant-listing .title {
+  min-height: 2.4em;
+  font-size: clamp(0.82rem, 1vw, 0.94rem);
+  line-height: 1.2;
+  -webkit-line-clamp: 2;
+}
+
+.variant-listing .description {
+  min-height: 2.75em;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  -webkit-line-clamp: 2;
+}
+
+.variant-listing .techRow {
+  min-height: 23px;
+  gap: 5px;
+  padding-top: 3px;
+}
+
+.listingTechBadge {
+  max-width: 100%;
+  padding: 3px 7px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 9px;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.listingFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+.variant-listing .link {
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  font-size: 0.72rem;
+}
+
+.detailCircle {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid #f5d900;
+  border-radius: 50%;
+  color: #f5d900;
+  transition:
+    color 200ms ease,
+    background 200ms ease,
+    transform 200ms ease;
+}
+
+.variant-listing:hover .detailCircle {
+  transform: translateX(2px);
+  background: #f5d900;
+  color: #080808;
+}
+
+/* Locally rendered dashboard art keeps cards polished when no screenshot is supplied. */
+.artwork {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 72% 22%, rgba(245, 197, 24, 0.33), transparent 42%),
+    linear-gradient(130deg, #141b22, #071016 64%, #111313);
+}
+
+.artwork[data-project='bus-booking-api'] {
+  background:
+    radial-gradient(ellipse at 78% 20%, rgba(28, 151, 232, 0.42), transparent 43%),
+    linear-gradient(130deg, #102536, #06111b 68%, #102536);
+}
+
+.artwork[data-project='fylo-assessment'] {
+  background:
+    radial-gradient(ellipse at 78% 20%, rgba(107, 182, 40, 0.39), transparent 45%),
+    linear-gradient(130deg, #1a2b1b, #08120b 68%, #172715);
+}
+
+.artwork[data-project='gamified-employee-induction-lms'] {
+  background:
+    radial-gradient(ellipse at 78% 20%, rgba(110, 75, 214, 0.44), transparent 45%),
+    linear-gradient(130deg, #201a31, #090b15 68%, #211a2e);
+}
+
+.artwork[data-project='second-hand-car-buying-application'] {
+  background:
+    radial-gradient(ellipse at 78% 20%, rgba(192, 199, 202, 0.3), transparent 45%),
+    linear-gradient(130deg, #242729, #090d10 68%, #292c2e);
+}
+
+.artwork[data-project='safwan-portfolio-website'] {
+  background:
+    radial-gradient(ellipse at 78% 20%, rgba(242, 182, 0, 0.39), transparent 45%),
+    linear-gradient(130deg, #26200d, #0b0d0e 68%, #23200f);
+}
+
+.artworkGlow {
+  position: absolute;
+  inset: 15% 10% -45%;
+  border-radius: 50%;
+  background: rgba(255, 215, 0, 0.1);
+  filter: blur(28px);
+}
+
+.artworkWindow {
+  position: relative;
+  width: 72%;
+  height: 76%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 7px;
+  background: rgba(6, 11, 15, 0.84);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+  transform: perspective(500px) rotateY(-8deg) rotateX(2deg);
+}
+
+.artworkChrome {
+  display: flex;
+  height: 13%;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 7px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.artworkChrome i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.artworkChrome i:first-child {
+  background: #f3cf28;
+}
+.artworkChrome i:nth-child(2) {
+  background: #74b96e;
+}
+
+.artworkDashboard {
+  display: flex;
+  height: 87%;
+  padding: 6px;
+  gap: 6px;
+}
+
+.artworkRail {
+  width: 13%;
+  border-radius: 3px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 217, 0, 0.3) 0 16%,
+    rgba(255, 255, 255, 0.06) 16% 27%,
+    transparent 27% 34%,
+    rgba(255, 255, 255, 0.06) 34% 41%,
+    transparent 41% 48%,
+    rgba(255, 255, 255, 0.06) 48% 55%,
+    transparent 55%
+  );
+}
+
+.artworkContent {
+  flex: 1;
+  min-width: 0;
+}
+.artworkHeading {
+  width: 43%;
+  height: 5px;
+  margin: 2px 0 7px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.artworkMetrics {
+  display: flex;
+  gap: 4px;
+  height: 22%;
+}
+.artworkMetrics i {
+  flex: 1;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 3px;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 215, 0, 0.15),
+    rgba(255, 255, 255, 0.025)
+  );
+}
+.artworkChart {
+  height: 42%;
+  margin-top: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  background:
+    linear-gradient(
+      160deg,
+      transparent 50%,
+      rgba(255, 217, 0, 0.42) 50.5% 52%,
+      transparent 52.5%
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+}
+
+.artworkIcon {
+  position: absolute;
+  right: 12%;
+  bottom: 12%;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 220, 0, 0.48);
+  border-radius: 10px;
+  background: rgba(5, 9, 10, 0.82);
+  color: #ffdf00;
+  box-shadow: 0 0 18px rgba(255, 220, 0, 0.15);
+}
+
 @media (max-width: 600px) {
   .thumbnailInitial {
     width: 62px;
@@ -162,12 +446,18 @@
   .body {
     padding: 15px;
   }
+
+  .variant-listing .body {
+    padding: 10px 12px 11px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .thumbnailImage,
   .thumbnailInitial,
-  .link svg {
+  .link svg,
+  .variant-listing,
+  .detailCircle {
     transition: none;
   }
 }

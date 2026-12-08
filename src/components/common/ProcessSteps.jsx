@@ -1,8 +1,8 @@
 import {
-  MessageSquare,
-  FileText,
+  Lightbulb,
+  ClipboardList,
   Code2,
-  CircleCheck,
+  ShieldCheck,
   Rocket,
   ArrowRight,
 } from 'lucide-react';
@@ -11,18 +11,20 @@ import { Stagger, StaggerItem } from '../animation';
 import styles from './ProcessSteps.module.css';
 
 const stepIcons = {
-  1: MessageSquare,
-  2: FileText,
+  1: Lightbulb,
+  2: ClipboardList,
   3: Code2,
-  4: CircleCheck,
+  4: ShieldCheck,
   5: Rocket,
 };
 
-function ProcessSteps({ steps = [] }) {
+function ProcessSteps({ steps = [], variant = 'default' }) {
   if (steps.length === 0) return null;
 
+  const isProjectsVariant = variant === 'projects';
+
   return (
-    <Stagger className={styles.grid}>
+    <Stagger className={`${styles.grid} ${isProjectsVariant ? styles.projectGrid : ''}`}>
       {steps.map((item, index) => {
         const Icon = stepIcons[item.step] || Code2;
         const isLast = index === steps.length - 1;
@@ -30,7 +32,10 @@ function ProcessSteps({ steps = [] }) {
         return (
           <StaggerItem key={item.step} className={styles.item}>
             <div className={styles.stepWrapper}>
-              <Card padding="md" className={styles.card}>
+              <Card
+                padding="md"
+                className={`${styles.card} ${isProjectsVariant ? styles.projectCard : ''}`}
+              >
                 <div className={styles.topRow}>
                   <div className={styles.iconWrapper}>
                     <Icon className={styles.icon} size={29} strokeWidth={1.8} />

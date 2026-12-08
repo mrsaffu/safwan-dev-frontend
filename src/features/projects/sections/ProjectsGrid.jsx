@@ -8,7 +8,7 @@ import styles from './ProjectsGrid.module.css';
  * "no projects exist" (which shouldn't happen) — this EmptyState is for
  * "your filter/search matched nothing", with a clear-filters affordance.
  */
-function ProjectsGrid({ projects = [], hasActiveFilter, onClearFilters }) {
+function ProjectsGrid({ projects = [], hasActiveFilter, onClearFilters, cardVariant }) {
   if (projects.length === 0) {
     return (
       <EmptyState
@@ -27,10 +27,13 @@ function ProjectsGrid({ projects = [], hasActiveFilter, onClearFilters }) {
   }
 
   return (
-    <Stagger className={styles.grid}>
+    <Stagger
+      key={projects.map((project) => project.slug).join('|')}
+      className={styles.grid}
+    >
       {projects.map((project) => (
         <StaggerItem key={project.slug}>
-          <ProjectCard project={project} />
+          <ProjectCard project={project} variant={cardVariant} />
         </StaggerItem>
       ))}
     </Stagger>

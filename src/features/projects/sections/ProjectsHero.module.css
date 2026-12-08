@@ -1,535 +1,274 @@
 .hero {
   position: relative;
   isolation: isolate;
-
   width: 100%;
-  min-height: min(698px, calc(100vh - 72px));
+  min-height: 270px;
   overflow: hidden;
-  background: #050708;
-  color: #ffffff;
+  background: #050606;
+  color: #fff;
 }
 
-/* =========================================================
-   BACKGROUND
-   Same structure as ServicesHero
-   ========================================================= */
-
-.background {
-  position: absolute;
-  inset: 0;
-  z-index: -3;
-
-  background-image: url('../../../assets/images/hero/project-hero-bg.jpg');
-
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center center;
-}
-
-/* =========================================================
-   OVERLAY
-   Same visual treatment as ServicesHero
-   ========================================================= */
-
+.background,
 .overlay {
   position: absolute;
   inset: 0;
-  z-index: -2;
-
   pointer-events: none;
+}
 
+.background {
+  z-index: -3;
+  background-image: url('../../../assets/images/hero/project-hero-bg.jpg');
+  background-repeat: no-repeat;
+  background-position: center 57%;
+  background-size: cover;
+}
+
+.overlay {
+  z-index: -2;
   background:
     linear-gradient(
       90deg,
-      rgba(3, 6, 8, 0.94) 0%,
-      rgba(3, 6, 8, 0.88) 29%,
-      rgba(3, 6, 8, 0.62) 48%,
-      rgba(3, 6, 8, 0.12) 72%,
-      rgba(3, 6, 8, 0.18) 100%
+      rgba(3, 5, 6, 0.96) 0%,
+      rgba(3, 5, 6, 0.86) 34%,
+      rgba(3, 5, 6, 0.55) 53%,
+      rgba(3, 5, 6, 0.06) 81%
     ),
-    linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.22) 0%,
-      rgba(0, 0, 0, 0.08) 50%,
-      rgba(0, 0, 0, 0.34) 100%
-    );
+    linear-gradient(0deg, rgba(0, 0, 0, 0.42), transparent 28%, rgba(0, 0, 0, 0.08));
 }
-
-/* =========================================================
-   CONTAINER
-   Exactly follows ServicesHero
-   ========================================================= */
 
 .container {
-  width: min(100% - 158px, 1500px);
-
-  min-height: inherit;
-
-  margin: 0 auto;
-
   display: flex;
+  width: min(calc(100% - 48px), 1380px);
+  min-height: inherit;
   align-items: center;
+  margin: 0 auto;
 }
-
-/* =========================================================
-   CONTENT
-   ========================================================= */
 
 .content {
-  width: min(100%, 760px);
-
-  padding: 72px 0 64px;
+  width: min(100%, 545px);
+  padding: 31px 0 24px;
 }
-
-/* =========================================================
-   EYEBROW
-   ========================================================= */
 
 .eyebrow {
   display: flex;
   align-items: center;
-  gap: 18px;
-
-  margin-bottom: 24px;
-
-  color: #ffe500;
-
-  font-size: 0.86rem;
+  gap: 10px;
+  margin: 0 0 10px;
+  color: #ffe000;
+  font-size: 0.7rem;
   font-weight: 800;
-
-  letter-spacing: 0.18em;
   line-height: 1;
-
+  letter-spacing: 0.075em;
   text-transform: uppercase;
 }
 
 .eyebrowLine {
-  width: 34px;
+  width: 25px;
   height: 3px;
-
   flex: 0 0 auto;
-
-  background: #ffe500;
-
-  border-radius: 999px;
-
-  box-shadow: 0 0 14px rgba(255, 229, 0, 0.3);
+  border-radius: 99px;
+  background: #ffe000;
+  box-shadow: 0 0 14px rgba(255, 224, 0, 0.26);
 }
 
-/* =========================================================
-   HEADLINE
-   ========================================================= */
-
 .headline {
-  max-width: 760px;
-
+  max-width: 510px;
   margin: 0;
-
-  color: #ffffff;
-
-  font-size: clamp(3rem, 5vw, 5.15rem);
-
+  color: #f9f9f8;
+  font-size: clamp(2.5rem, 4.25vw, 3.5rem);
   font-weight: 850;
-
-  letter-spacing: -0.045em;
-
-  line-height: 0.98;
-
+  line-height: 0.96;
+  letter-spacing: -0.048em;
   text-wrap: balance;
 }
 
 .highlight {
   display: block;
-
-  color: #ffe500;
+  color: #ffe000;
 }
-
-/* =========================================================
-   DESCRIPTION
-   ========================================================= */
 
 .subhead {
-  max-width: 700px;
-
-  margin: 28px 0 0;
-
-  color: rgba(255, 255, 255, 0.78);
-
-  font-size: clamp(1rem, 1.35vw, 1.2rem);
-
-  font-weight: 400;
-
-  line-height: 1.65;
+  max-width: 475px;
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.84rem;
+  line-height: 1.5;
 }
-
-/* =========================================================
-   PROJECT STAT ROW
-   Same structural philosophy as ServicesHero
-   ========================================================= */
 
 .statRow {
   display: grid;
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  width: min(100%, 620px);
-
-  margin-top: 46px;
-
-  padding: 9px;
-
-  border: 1px solid rgba(255, 229, 0, 0.22);
-
-  border-radius: 10px;
-
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.055),
-    rgba(255, 255, 255, 0.018)
-  );
-
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.32),
-    0 8px 25px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  width: min(100%, 345px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 14px;
 }
-
-/* =========================================================
-   STAT
-   ========================================================= */
 
 .stat {
-  position: relative;
-
-  min-height: 108px;
-
-  padding: 10px 18px;
-
   display: flex;
-
+  min-height: 41px;
   align-items: center;
-  justify-content: center;
-
-  gap: 14px;
-
-  color: rgba(255, 255, 255, 0.92);
-
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
-
-  border-radius: 8px;
-
-  transition:
-    background 250ms ease,
-    border-color 250ms ease,
-    box-shadow 250ms ease,
-    transform 250ms ease;
+  gap: 9px;
+  padding: 4px 12px 4px 0;
+  color: rgba(255, 255, 255, 0.93);
 }
 
-.stat:first-child {
-  border-left: 0;
+.stat + .stat {
+  padding-left: 17px;
+  border-left: 1px solid rgba(255, 255, 255, 0.23);
 }
-
-.stat:hover {
-  z-index: 2;
-
-  background: linear-gradient(
-    135deg,
-    rgba(255, 229, 0, 0.09),
-    rgba(255, 255, 255, 0.025)
-  );
-
-  border-color: rgba(255, 229, 0, 0.28);
-
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.28),
-    0 0 24px rgba(255, 229, 0, 0.07);
-
-  transform: translateY(-3px);
-}
-
-/* =========================================================
-   STAT ICON
-   ========================================================= */
 
 .statIcon {
-  width: 44px;
-  height: 44px;
-
-  flex: 0 0 44px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  color: #ffe500;
-
-  border: 1px solid rgba(255, 229, 0, 0.35);
-
-  border-radius: 12px;
-
-  background: linear-gradient(145deg, rgba(255, 229, 0, 0.14), rgba(255, 229, 0, 0.025));
-
-  box-shadow:
-    0 0 18px rgba(255, 229, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-
-  transition:
-    transform 250ms ease,
-    box-shadow 250ms ease,
-    background 250ms ease;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #ffe000;
+  filter: drop-shadow(0 0 8px rgba(255, 224, 0, 0.2));
 }
-
-.stat:hover .statIcon {
-  transform: translateY(-2px);
-
-  background: linear-gradient(145deg, rgba(255, 229, 0, 0.2), rgba(255, 229, 0, 0.05));
-
-  box-shadow:
-    0 0 22px rgba(255, 229, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-/* =========================================================
-   STAT CONTENT
-   ========================================================= */
 
 .statContent {
-  min-width: 0;
-
   display: flex;
-
+  min-width: 0;
   flex-direction: column;
-
-  justify-content: center;
 }
 
 .statValue {
-  display: block;
-
-  color: #ffffff;
-
-  font-size: 1.05rem;
-
-  font-weight: 700;
-
-  line-height: 1.2;
+  color: #fff;
+  font-size: 0.94rem;
+  font-weight: 800;
+  line-height: 1.1;
 }
 
 .statLabel {
-  display: block;
-
-  margin-top: 4px;
-
-  color: rgba(255, 255, 255, 0.62);
-
-  font-size: 0.72rem;
-
-  line-height: 1.35;
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.61rem;
+  line-height: 1.25;
 }
 
-/* =========================================================
-   TABLET / SMALL DESKTOP
-   ========================================================= */
+@media (min-width: 1500px) {
+  .hero {
+    min-height: 292px;
+  }
+  .content {
+    width: min(100%, 590px);
+  }
+}
 
 @media (max-width: 1100px) {
   .hero {
-    min-height: 580px;
+    min-height: 253px;
   }
-
   .container {
-    width: min(100% - 40px, 1100px);
+    width: min(calc(100% - 40px), 1380px);
   }
-
   .content {
-    width: min(100%, 650px);
+    width: min(100%, 500px);
   }
-
-  .headline {
-    font-size: clamp(2.8rem, 5.8vw, 4.4rem);
-  }
-
   .background {
-    background-position: 62% center;
+    background-position: 60% 57%;
   }
-
   .overlay {
     background: linear-gradient(
       90deg,
-      rgba(3, 6, 8, 0.97) 0%,
-      rgba(3, 6, 8, 0.9) 42%,
-      rgba(3, 6, 8, 0.5) 70%,
-      rgba(3, 6, 8, 0.2) 100%
+      rgba(3, 5, 6, 0.97) 0%,
+      rgba(3, 5, 6, 0.9) 35%,
+      rgba(3, 5, 6, 0.58) 59%,
+      rgba(3, 5, 6, 0.13) 100%
     );
   }
-
-  .statRow {
-    width: min(100%, 680px);
-  }
-
-  .stat {
-    padding: 17px 18px;
-  }
 }
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
 
 @media (max-width: 768px) {
   .hero {
-    min-height: auto;
+    min-height: 300px;
   }
-
   .background {
     background-position: 68% center;
   }
-
   .overlay {
     background: linear-gradient(
-      180deg,
-      rgba(3, 6, 8, 0.94) 0%,
-      rgba(3, 6, 8, 0.9) 45%,
-      rgba(3, 6, 8, 0.82) 100%
+      90deg,
+      rgba(3, 5, 6, 0.96),
+      rgba(3, 5, 6, 0.82) 62%,
+      rgba(3, 5, 6, 0.55)
     );
   }
-
   .container {
-    width: min(100% - 32px, 680px);
+    width: min(calc(100% - 34px), 680px);
   }
-
   .content {
-    padding: 70px 0 54px;
+    width: min(100%, 490px);
+    padding: 31px 0 25px;
   }
-
-  .eyebrow {
-    margin-bottom: 20px;
-  }
-
   .headline {
-    font-size: clamp(2.55rem, 11vw, 4rem);
-
-    line-height: 1;
+    font-size: clamp(2.55rem, 8.5vw, 3.45rem);
   }
-
   .subhead {
-    margin-top: 22px;
-
-    font-size: 1rem;
-
-    line-height: 1.6;
-  }
-
-  .statRow {
-    grid-template-columns: 1fr;
-
-    width: 100%;
-
-    margin-top: 34px;
-
-    padding: 8px;
-
-    border-radius: 16px;
-  }
-
-  .stat,
-  .stat:first-child {
-    min-height: 70px;
-
-    padding: 15px 14px;
-
-    justify-content: flex-start;
-
-    border-left: 0;
-
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .stat:first-child {
-    border-top: 0;
-  }
-
-  .stat:hover {
-    transform: none;
-  }
-
-  .statIcon {
-    width: 42px;
-    height: 42px;
-
-    flex-basis: 42px;
-
-    border-radius: 11px;
+    max-width: 440px;
+    font-size: 0.83rem;
   }
 }
 
-/* =========================================================
-   SMALL MOBILE
-   ========================================================= */
-
 @media (max-width: 480px) {
+  .hero {
+    min-height: 312px;
+  }
+  .background {
+    background-position: 70% center;
+  }
+  .overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(3, 5, 6, 0.97),
+      rgba(3, 5, 6, 0.87) 72%,
+      rgba(3, 5, 6, 0.7)
+    );
+  }
   .container {
     width: calc(100% - 28px);
   }
-
   .content {
-    padding: 58px 0 42px;
+    padding: 29px 0 23px;
   }
-
   .eyebrow {
-    gap: 12px;
-
-    font-size: 0.75rem;
+    margin-bottom: 9px;
+    font-size: 0.65rem;
   }
-
-  .eyebrowLine {
-    width: 26px;
-  }
-
   .headline {
-    font-size: clamp(2.35rem, 12vw, 3.3rem);
+    font-size: clamp(2.35rem, 11.5vw, 3rem);
   }
-
   .subhead {
-    font-size: 0.94rem;
+    margin-top: 10px;
+    font-size: 0.77rem;
+    line-height: 1.48;
   }
-
-  .background {
-    background-position: 72% center;
-  }
-
   .statRow {
-    margin-top: 30px;
-
-    padding: 6px;
-
-    border-radius: 14px;
+    width: 100%;
+    margin-top: 12px;
   }
-
   .stat {
-    font-size: 0.9rem;
+    gap: 6px;
+    padding-right: 7px;
   }
-
+  .stat + .stat {
+    padding-left: 10px;
+  }
   .statIcon {
-    width: 40px;
-    height: 40px;
-
-    flex-basis: 40px;
+    width: 24px;
+    height: 24px;
+  }
+  .statValue {
+    font-size: 0.83rem;
+  }
+  .statLabel {
+    font-size: 0.56rem;
   }
 }
 
-/* =========================================================
-   REDUCED MOTION
-   ========================================================= */
-
 @media (prefers-reduced-motion: reduce) {
-  .background,
   .stat,
   .statIcon {
     transition: none;
-    transform: none;
   }
 }

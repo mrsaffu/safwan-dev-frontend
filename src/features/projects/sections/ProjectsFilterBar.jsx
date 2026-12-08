@@ -8,7 +8,17 @@ import styles from './ProjectsFilterBar.module.css';
  * Filtering is server-driven (ProjectsPage re-fetches on change) so this
  * component is purely presentational/controlled.
  */
-function ProjectsFilterBar({ filters = [], activeCategory, onCategoryChange, search, onSearchChange }) {
+function ProjectsFilterBar({
+  filters = [],
+  activeCategory,
+  onCategoryChange,
+  search,
+  onSearchChange,
+}) {
+  const labels = {
+    'Web Applications': 'Web Apps',
+  };
+
   return (
     <FadeIn className={styles.bar}>
       <div className={styles.pills} role="group" aria-label="Filter projects by category">
@@ -22,7 +32,7 @@ function ProjectsFilterBar({ filters = [], activeCategory, onCategoryChange, sea
               aria-pressed={isActive}
               onClick={() => onCategoryChange(filter)}
             >
-              {filter}
+              {labels[filter] || filter}
             </button>
           );
         })}

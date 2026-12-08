@@ -724,3 +724,140 @@
     transform: none;
   }
 }
+
+/* Horizontal, lightweight treatment used by the Projects overview. */
+.projectGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.projectGrid::before,
+.projectGrid .projectCard::before,
+.projectGrid .projectCard::after,
+.projectGrid .progressBar {
+  display: none;
+}
+
+.projectGrid .stepWrapper {
+  justify-content: center;
+}
+
+.projectGrid .projectCard {
+  min-height: 0;
+  align-items: center;
+  padding: 0 9px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+.projectGrid .projectCard:hover {
+  transform: none;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.projectGrid .topRow {
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.projectGrid .iconWrapper {
+  width: 39px;
+  height: 39px;
+  border-color: #f5d900;
+  background: rgba(255, 220, 0, 0.035);
+  box-shadow: none;
+}
+
+.projectGrid .icon {
+  width: 21px;
+  height: 21px;
+}
+
+.projectGrid .stepNumber {
+  min-width: 24px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  font-size: 0.72rem;
+}
+
+.projectGrid .content {
+  align-items: center;
+}
+
+.projectGrid .title {
+  margin: 0 0 4px;
+  font-size: 0.79rem;
+  line-height: 1.25;
+}
+
+.projectGrid .description {
+  max-width: 140px;
+  color: rgba(240, 240, 237, 0.69);
+  font-size: 0.65rem;
+  line-height: 1.35;
+}
+
+.projectGrid .connector {
+  top: 10px;
+  right: -14px;
+  width: 27px;
+  height: 18px;
+}
+
+.projectGrid .connectorLine {
+  display: none;
+}
+
+.projectGrid .connectorArrow {
+  width: 19px;
+  height: 19px;
+  background: transparent;
+}
+
+@media (max-width: 800px) {
+  .projectGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 17px;
+  }
+  .projectGrid .connector {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .projectGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 5px;
+  }
+  .projectGrid .projectCard {
+    padding: 0 4px;
+  }
+  .projectGrid .description {
+    max-width: 155px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projectGrid .projectCard:hover,
+  .projectGrid .projectCard:hover .iconWrapper,
+  .projectGrid .projectCard:hover .icon,
+  .projectGrid .projectCard:hover .description {
+    transform: none;
+  }
+}

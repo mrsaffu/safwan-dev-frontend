@@ -402,6 +402,69 @@
   background: #0c1929;
 }
 
+.portfolioVisual {
+  display: flex;
+  min-width: 0;
+  min-height: 200px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid rgb(255 220 0 / 14%);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 90% 5%, rgb(255 220 0 / 14%), transparent 44%),
+    linear-gradient(145deg, #17180f, #0a1013 75%);
+}
+
+.portfolioKicker {
+  color: #ffe000;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.portfolioHeadline {
+  max-width: 180px;
+  margin: 8px 0 11px;
+  color: #f4f5f2;
+  font-size: clamp(15px, 1.2vw, 20px);
+  font-weight: 750;
+  line-height: 1.16;
+}
+
+.portfolioHeadline strong {
+  color: #ffe000;
+}
+
+.portfolioActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.portfolioActions span {
+  padding: 5px 7px;
+  border: 1px solid rgb(255 220 0 / 35%);
+  border-radius: 999px;
+  color: #f4f5f2;
+  font-size: 7px;
+}
+
+.portfolioTiles {
+  display: grid;
+  grid-template-columns: 1.15fr 0.8fr 0.8fr;
+  gap: 5px;
+  margin-top: 14px;
+}
+
+.portfolioTiles i {
+  min-height: 35px;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 5px;
+  background: linear-gradient(145deg, rgb(255 220 0 / 13%), rgb(255 255 255 / 2%));
+}
+
 .mapGrid {
   position: absolute;
   inset: 0;

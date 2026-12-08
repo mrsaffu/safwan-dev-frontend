@@ -1,0 +1,1 @@
+import{u as c,p,a0 as e,m as i,j as l}from"./index-DbVXmtKJ.js";function f({children:s,as:t="div",delay:n=0,amount:o=.3,className:r,...a}){const d=c()?p(e):e,u=i[t]||i.div;return l.jsx(u,{className:r,initial:"hidden",whileInView:"visible",viewport:{once:!0,amount:o},variants:d,transition:{delay:n},...a,children:s})}export{f as S};

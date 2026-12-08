@@ -41,36 +41,55 @@ function splitTitle(title = '') {
   };
 }
 
-function ProjectPreviewPlaceholder({ title }) {
-  const menuItems = [
-    'Dashboard',
-    'Geography',
-    'Members',
-    'Assignments',
-    'Reports',
-    'Users',
-    'Settings',
-  ];
+function ProjectPreviewPlaceholder({ title, slug }) {
+  const isPortfolioPreview = slug === 'safwan-portfolio-website';
+  const menuItems = isPortfolioPreview
+    ? ['Overview', 'Projects', 'Skills', 'Experience', 'Contact']
+    : [
+        'Dashboard',
+        'Geography',
+        'Members',
+        'Assignments',
+        'Reports',
+        'Users',
+        'Settings',
+      ];
 
-  const metrics = [
-    ['28', 'States'],
-    ['746', 'Districts'],
-    ['5,432', 'Booths'],
-    ['12,480', 'Members'],
-  ];
+  const metrics = isPortfolioPreview
+    ? [
+        ['08', 'Projects'],
+        ['50+', 'Technologies'],
+        ['05', 'Sections'],
+        ['100%', 'Responsive'],
+      ]
+    : [
+        ['28', 'States'],
+        ['746', 'Districts'],
+        ['5,432', 'Booths'],
+        ['12,480', 'Members'],
+      ];
 
-  const activities = [
-    ['New booth created', '2 minutes ago'],
-    ['Member assigned', '12 minutes ago'],
-    ['Geography updated', '1 hour ago'],
-    ['New user registered', '2 hours ago'],
-  ];
+  const activities = isPortfolioPreview
+    ? [
+        ['Featured projects', 'Explore the latest work'],
+        ['Technical skills', 'Browse the current stack'],
+        ['Professional journey', 'Experience and education'],
+        ['Contact', 'Start a conversation'],
+      ]
+    : [
+        ['New booth created', '2 minutes ago'],
+        ['Member assigned', '12 minutes ago'],
+        ['Geography updated', '1 hour ago'],
+        ['New user registered', '2 hours ago'],
+      ];
 
   return (
     <div className={styles.previewPlaceholder}>
       <div className={styles.previewTopbar}>
         <span className={styles.previewBrand}>
-          <span className={styles.previewBrandMark}>P</span>
+          <span className={styles.previewBrandMark}>
+            {isPortfolioPreview ? 'SA' : 'P'}
+          </span>
           {title}
         </span>
 
@@ -94,8 +113,12 @@ function ProjectPreviewPlaceholder({ title }) {
 
         <div className={styles.previewDashboard}>
           <div className={styles.previewHeading}>
-            <span>Geography Overview</span>
-            <span className={styles.previewLive}>● Live</span>
+            <span>
+              {isPortfolioPreview ? 'Portfolio Overview' : 'Geography Overview'}
+            </span>
+            <span className={styles.previewLive}>
+              {isPortfolioPreview ? '● Online' : '● Live'}
+            </span>
           </div>
 
           <div className={styles.previewMetrics}>
@@ -108,39 +131,60 @@ function ProjectPreviewPlaceholder({ title }) {
           </div>
 
           <div className={styles.previewLower}>
-            <div className={styles.mapPanel}>
-              <div className={styles.mapGrid} />
-
-              <div className={styles.mapShape} aria-hidden="true">
-                <svg viewBox="0 0 200 240" role="img" aria-label="Stylized India map">
-                  <path
-                    d="M64 8 L94 18 L105 36 L130 42 L143 62 L128 79 L151 94 L137 112 L126 132 L113 150 L106 174 L91 205 L79 230 L66 210 L56 185 L47 162 L38 145 L30 123 L18 103 L34 83 L28 65 L47 49 L42 28 Z"
-                    fill="#9bb8dc"
-                    stroke="#d7e8ff"
-                    strokeWidth="2"
-                  />
-                  <path d="M64 8 L94 18 L105 36 L80 48 L47 49 L42 28 Z" fill="#c5d9f3" />
-                  <path
-                    d="M80 48 L105 36 L130 42 L143 62 L128 79 L99 80 L75 69 Z"
-                    fill="#6f95d1"
-                  />
-                  <path
-                    d="M75 69 L99 80 L128 79 L151 94 L137 112 L105 105 L80 98 Z"
-                    fill="#91acd8"
-                  />
-                  <path
-                    d="M80 98 L105 105 L137 112 L126 132 L100 140 L76 122 Z"
-                    fill="#547ab6"
-                  />
-                  <path
-                    d="M76 122 L100 140 L106 174 L91 205 L79 230 L66 210 L56 185 L47 162 L38 145 Z"
-                    fill="#c2d5ef"
-                  />
-                </svg>
+            {isPortfolioPreview ? (
+              <div className={styles.portfolioVisual}>
+                <span className={styles.portfolioKicker}>HELLO, I&apos;M SAFWAN</span>
+                <p className={styles.portfolioHeadline}>
+                  Developer &amp; <strong>problem solver</strong>
+                </p>
+                <div className={styles.portfolioActions}>
+                  <span>Explore projects</span>
+                  <span>Get in touch</span>
+                </div>
+                <div className={styles.portfolioTiles}>
+                  <i />
+                  <i />
+                  <i />
+                </div>
               </div>
+            ) : (
+              <div className={styles.mapPanel}>
+                <div className={styles.mapGrid} />
 
-              <span className={styles.mapCaption}>Geographic Distribution</span>
-            </div>
+                <div className={styles.mapShape} aria-hidden="true">
+                  <svg viewBox="0 0 200 240" role="img" aria-label="Stylized India map">
+                    <path
+                      d="M64 8 L94 18 L105 36 L130 42 L143 62 L128 79 L151 94 L137 112 L126 132 L113 150 L106 174 L91 205 L79 230 L66 210 L56 185 L47 162 L38 145 L30 123 L18 103 L34 83 L28 65 L47 49 L42 28 Z"
+                      fill="#9bb8dc"
+                      stroke="#d7e8ff"
+                      strokeWidth="2"
+                    />
+                    <path
+                      d="M64 8 L94 18 L105 36 L80 48 L47 49 L42 28 Z"
+                      fill="#c5d9f3"
+                    />
+                    <path
+                      d="M80 48 L105 36 L130 42 L143 62 L128 79 L99 80 L75 69 Z"
+                      fill="#6f95d1"
+                    />
+                    <path
+                      d="M75 69 L99 80 L128 79 L151 94 L137 112 L105 105 L80 98 Z"
+                      fill="#91acd8"
+                    />
+                    <path
+                      d="M80 98 L105 105 L137 112 L126 132 L100 140 L76 122 Z"
+                      fill="#547ab6"
+                    />
+                    <path
+                      d="M76 122 L100 140 L106 174 L91 205 L79 230 L66 210 L56 185 L47 162 L38 145 Z"
+                      fill="#c2d5ef"
+                    />
+                  </svg>
+                </div>
+
+                <span className={styles.mapCaption}>Geographic Distribution</span>
+              </div>
+            )}
 
             <div className={styles.activityPanel}>
               <h3>Recent Activities</h3>
@@ -377,7 +421,7 @@ function ProjectDetailsPage() {
                 />
               </div>
             ) : (
-              <ProjectPreviewPlaceholder title={project.title} />
+              <ProjectPreviewPlaceholder title={project.title} slug={project.slug} />
             )}
 
             <div className={styles.previewCaption}>

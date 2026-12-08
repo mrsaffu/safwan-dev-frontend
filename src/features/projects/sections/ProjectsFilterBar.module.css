@@ -106,3 +106,28 @@
     min-width: 0;
   }
 }
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .bar {
+    gap: 10px;
+  }
+
+  .pills {
+    gap: 6px;
+  }
+
+  .pill {
+    padding: 7px 10px;
+    font-size: 0.76rem;
+  }
+
+  .searchWrapper {
+    width: 160px;
+    min-width: 160px;
+  }
+
+  .searchInput {
+    padding-block: 7px;
+    font-size: 0.76rem;
+  }
+}
