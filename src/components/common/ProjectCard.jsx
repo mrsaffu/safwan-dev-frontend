@@ -69,9 +69,7 @@ function ProjectArtwork({ project }) {
 function ProjectCard({ project, variant = 'default' }) {
   const [imageFailed, setImageFailed] = useState(false);
   const imageUrl =
-    project.slug === 'booth-management-system'
-      ? projectImages[project.slug]?.hero
-      : project.image;
+    projectImages[project.slug]?.hero ?? project.image ?? project.heroImage ?? null;
   const isListing = variant === 'listing';
 
   return (

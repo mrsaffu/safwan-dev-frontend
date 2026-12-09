@@ -1,39 +1,50 @@
 .title {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  font-size: var(--font-size-xl);
-  margin-bottom: var(--space-5);
+  gap: 10px;
+  margin: 0 0 15px;
+  color: #f3f3f1;
+  font-size: clamp(18px, 1.8vw, 21px);
+  font-weight: 740;
+  letter-spacing: -0.03em;
 }
 
 .iconWrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-md);
-  background-color: var(--color-accent-muted);
-  color: var(--color-accent);
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  color: #ffda00;
+  filter: drop-shadow(0 0 8px rgb(255 218 0 / 24%));
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
 .item {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-2);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
+  gap: 9px;
+  color: #c0c2c2;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .check {
-  color: var(--color-success);
-  flex-shrink: 0;
+  flex: 0 0 auto;
   margin-top: 2px;
+  color: #ffda00;
+}
+
+@media (max-width: 760px) {
+  .item {
+    font-size: 12px;
+  }
 }

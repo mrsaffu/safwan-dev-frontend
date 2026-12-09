@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative Bus Booking API Architecture</title>
+  <desc id="desc">A backend workflow diagram connecting clients, authenticated REST routes, services, and MongoDB models.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08111f"/><stop offset="1" stop-color="#17243a"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd166"/><stop offset="1" stop-color="#bf791f"/></linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#e8ae4d"/></marker>
+  </defs>
+  <rect width="1280" height="800" rx="28" fill="url(#bg)"/>
+  <circle cx="1110" cy="80" r="270" fill="#e5a646" opacity=".06"/>
+  <rect x="1" y="1" width="1278" height="798" rx="27" fill="none" stroke="#fff" stroke-opacity=".09"/>
+  <text x="64" y="58" fill="#e7ad4d" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">ILLUSTRATIVE API WORKFLOW</text>
+  <text x="64" y="112" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="700">Bus Booking System API</text>
+  <text x="64" y="145" fill="#a7b4c7" font-family="Inter,Arial,sans-serif" font-size="15">Backend request flow · no customer-facing frontend is included in this project</text>
+
+  <rect x="64" y="222" width="220" height="442" rx="22" fill="#101c2d" stroke="#fff" stroke-opacity=".1"/>
+  <text x="92" y="264" fill="#c7d1df" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">CLIENTS</text>
+  <rect x="88" y="290" width="172" height="122" rx="16" fill="#17263b" stroke="#e5a646" stroke-opacity=".55"/>
+  <circle cx="121" cy="326" r="16" fill="#e5a646" opacity=".16"/>
+  <circle cx="121" cy="321" r="6" fill="#f2bd5d"/><path d="M108 341c2-10 24-10 26 0" fill="none" stroke="#f2bd5d" stroke-width="3" stroke-linecap="round"/>
+  <text x="151" y="325" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600">Passenger</text>
+  <text x="107" y="376" fill="#9aa9bd" font-family="Inter,Arial,sans-serif" font-size="11">Search · book · cancel</text>
+  <rect x="88" y="434" width="172" height="122" rx="16" fill="#17263b" stroke="#e5a646" stroke-opacity=".32"/>
+  <circle cx="121" cy="470" r="16" fill="#e5a646" opacity=".16"/>
+  <path d="M112 470h18M121 461v18" stroke="#f2bd5d" stroke-width="3" stroke-linecap="round"/>
+  <text x="151" y="469" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600">Administrator</text>
+  <text x="107" y="520" fill="#9aa9bd" font-family="Inter,Arial,sans-serif" font-size="11">Manage buses · routes</text>
+  <text x="93" y="623" fill="#718099" font-family="Inter,Arial,sans-serif" font-size="10">HTTPS JSON requests</text>
+
+  <rect x="348" y="222" width="564" height="442" rx="22" fill="#101c2d" stroke="#fff" stroke-opacity=".1"/>
+  <text x="378" y="264" fill="#c7d1df" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">EXPRESS REST API</text>
+  <rect x="378" y="288" width="504" height="58" rx="14" fill="#e5a646" fill-opacity=".12" stroke="#e5a646" stroke-opacity=".45"/>
+  <circle cx="404" cy="317" r="6" fill="#e5a646"/>
+  <text x="422" y="314" fill="#f7d28b" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700">JWT AUTHENTICATION</text>
+  <text x="422" y="332" fill="#91a0b5" font-family="Inter,Arial,sans-serif" font-size="10">Protected passenger and administrator routes</text>
+  <rect x="378" y="371" width="154" height="136" rx="16" fill="#17263b" stroke="#fff" stroke-opacity=".08"/>
+  <rect x="550" y="371" width="154" height="136" rx="16" fill="#17263b" stroke="#fff" stroke-opacity=".08"/>
+  <rect x="722" y="371" width="160" height="136" rx="16" fill="#17263b" stroke="#fff" stroke-opacity=".08"/>
+  <rect x="397" y="392" width="60" height="23" rx="11" fill="#235f4f"/><text x="409" y="408" fill="#8de2bf" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">SEARCH</text>
+  <text x="397" y="444" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600">Bus routes</text>
+  <text x="397" y="466" fill="#9aa9bd" font-family="ui-monospace,Consolas,monospace" font-size="9">GET /user/search</text>
+  <text x="397" y="486" fill="#718099" font-family="Inter,Arial,sans-serif" font-size="9">Source · destination</text>
+  <rect x="569" y="392" width="60" height="23" rx="11" fill="#27456f"/><text x="581" y="408" fill="#9dc7ff" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">BOOKING</text>
+  <text x="569" y="444" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600">Reservations</text>
+  <text x="569" y="466" fill="#9aa9bd" font-family="ui-monospace,Consolas,monospace" font-size="9">POST /user/book</text>
+  <text x="569" y="486" fill="#718099" font-family="Inter,Arial,sans-serif" font-size="9">Seats · status · history</text>
+  <rect x="741" y="392" width="76" height="23" rx="11" fill="#59451f"/><text x="752" y="408" fill="#f3cf81" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">ADMIN</text>
+  <text x="741" y="444" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600">Fleet routes</text>
+  <text x="741" y="466" fill="#9aa9bd" font-family="ui-monospace,Consolas,monospace" font-size="9">/admin/bus</text>
+  <text x="741" y="486" fill="#718099" font-family="Inter,Arial,sans-serif" font-size="9">Create · update · route</text>
+  <rect x="378" y="536" width="504" height="91" rx="16" fill="#0b1422" stroke="#fff" stroke-opacity=".07"/>
+  <text x="402" y="568" fill="#c7d1df" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600">Request middleware</text>
+  <text x="402" y="591" fill="#8493a9" font-family="Inter,Arial,sans-serif" font-size="10">Token verification  ·  role authorization  ·  validation  ·  error responses</text>
+
+  <rect x="976" y="222" width="240" height="442" rx="22" fill="#101c2d" stroke="#fff" stroke-opacity=".1"/>
+  <text x="1005" y="264" fill="#c7d1df" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">MONGODB MODELS</text>
+  <rect x="1004" y="294" width="184" height="76" rx="14" fill="#17263b" stroke="#fff" stroke-opacity=".08"/>
+  <circle cx="1030" cy="332" r="12" fill="#58bd93" opacity=".85"/><text x="1053" y="329" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600">Users</text><text x="1053" y="348" fill="#8493a9" font-family="Inter,Arial,sans-serif" font-size="10">Role · account</text>
+  <rect x="1004" y="392" width="184" height="76" rx="14" fill="#17263b" stroke="#fff" stroke-opacity=".08"/>
+  <circle cx="1030" cy="430" r="12" fill="#58bd93" opacity=".85"/><text x="1053" y="427" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600">Buses</text><text x="1053" y="446" fill="#8493a9" font-family="Inter,Arial,sans-serif" font-size="10">Route · schedule · seats</text>
+  <rect x="1004" y="490" width="184" height="76" rx="14" fill="#17263b" stroke="#fff" stroke-opacity=".08"/>
+  <circle cx="1030" cy="528" r="12" fill="#58bd93" opacity=".85"/><text x="1053" y="525" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600">Bookings</text><text x="1053" y="544" fill="#8493a9" font-family="Inter,Arial,sans-serif" font-size="10">Passenger · bus · seats</text>
+  <text x="1005" y="619" fill="#718099" font-family="Inter,Arial,sans-serif" font-size="10">Mongoose data models</text>
+
+  <path d="M284 441h48" fill="none" stroke="#e8ae4d" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M912 441h50" fill="none" stroke="#e8ae4d" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="64" y="727" fill="#77869c" font-family="Inter,Arial,sans-serif" font-size="11">Original architecture illustration based on the repository’s documented API workflow</text>
+  <rect x="1040" y="704" width="176" height="42" rx="21" fill="url(#gold)"/><text x="1062" y="730" fill="#101820" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700">BACKEND PROJECT</text>
+</svg>

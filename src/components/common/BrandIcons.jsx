@@ -160,6 +160,7 @@ const BRAND_ICONS = {
   'Express.js': brand(SI.express, '#D9DDE3', Server),
   'RESTful API Development': brand(null, '#2496ED', Network),
   'JWT Authentication': brand(SI.jwt, '#E34F9B', KeyRound),
+  JWT: brand(SI.jwt, '#E34F9B', KeyRound),
   'Role-Based Access Control': brand(null, '#49C76B', ShieldCheck),
   'OTP Authentication': brand(null, '#49C76B', KeyRound),
   'API Integration': brand(null, '#2496ED', Workflow),

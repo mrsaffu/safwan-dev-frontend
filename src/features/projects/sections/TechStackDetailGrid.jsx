@@ -1,14 +1,10 @@
-import { Code2 } from 'lucide-react';
-import Card from '../../../components/ui/Card';
 import { Stagger, StaggerItem } from '../../../components/animation';
+import { BrandIcon } from '../../../components/common/BrandIcons';
 import styles from './TechStackDetailGrid.module.css';
 
 /**
- * TechStackDetailGrid — the "React.js / Frontend", "Node.js / Backend"
- * style tile grid on the Project Details reference. Uses a generic icon
- * per tile rather than brand logos, since lucide-react no longer ships
- * brand/trademark icons (see components/common/BrandIcons.jsx for the
- * small set we do maintain locally, which doesn't cover this many stacks).
+ * TechStackDetailGrid — compact stack tiles using the shared brand icon
+ * registry, with a consistent fallback for technologies without a logo.
  */
 function TechStackDetailGrid({ items = [] }) {
   if (items.length === 0) return null;
@@ -17,15 +13,13 @@ function TechStackDetailGrid({ items = [] }) {
     <Stagger className={styles.grid}>
       {items.map((item) => (
         <StaggerItem key={item.name}>
-          <Card padding="md" className={styles.tile}>
-            <span className={styles.icon} aria-hidden="true">
-              <Code2 size={20} />
-            </span>
+          <article className={styles.tile}>
+            <BrandIcon name={item.name} className={styles.icon} />
             <div>
               <p className={styles.name}>{item.name}</p>
               <p className={styles.role}>{item.role}</p>
             </div>
-          </Card>
+          </article>
         </StaggerItem>
       ))}
     </Stagger>

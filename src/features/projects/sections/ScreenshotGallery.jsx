@@ -3,182 +3,244 @@ import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, ImageOff, X } from 'lucide-react';
 import styles from './ScreenshotGallery.module.css';
 
-function ScreenshotGallery({ screenshots = [] }) {
-  const galleryRef = useRef(null);
+/**
+ * Layered, center-focused screenshot carousel.
+ * Props:
+ *  - screenshots: [{ image, title, alt, description }]  (unchanged data shape)
+ *  - showHeading: render the "Application Screenshots" heading (default false,
+ *    because the parent section usually owns the heading)
+ */
+function ScreenshotGallery({ screenshots = [], showHeading = false }) {
+  const [currentSlide, setCurrentSlide] = useState(0);
   const [activeIndex, setActiveIndex] = useState(null);
   const [failedImages, setFailedImages] = useState(() => new Set());
+  const touchStartX = useRef(null);
+  const closeButtonRef = useRef(null);
 
   const items = screenshots.filter(Boolean);
+  const itemCount = items.length;
+  const maxVisibleOffset = itemCount > 4 ? 2 : 1;
 
-  const scroll = useCallback((direction) => {
-    const track = galleryRef.current;
-    if (!track) return;
+  const goToSlide = useCallback(
+    (index) => {
+      if (!itemCount) return;
+      setCurrentSlide(((index % itemCount) + itemCount) % itemCount);
+    },
+    [itemCount]
+  );
 
-    const cards = Array.from(track.querySelectorAll('[data-gallery-item]'));
-    if (!cards.length) return;
-
-    const trackRect = track.getBoundingClientRect();
-
-    const cardPositions = cards.map(
-      (card) => card.getBoundingClientRect().left - trackRect.left + track.scrollLeft
-    );
-
-    const currentIndex = cardPositions.reduce(
-      (closest, position, index) =>
-        Math.abs(position - track.scrollLeft) <
-        Math.abs(cardPositions[closest] - track.scrollLeft)
-          ? index
-          : closest,
-      0
-    );
-
-    const targetIndex = Math.max(0, Math.min(cards.length - 1, currentIndex + direction));
-
-    track.scrollTo({
-      left: cardPositions[targetIndex],
-      behavior: 'smooth',
-    });
-  }, []);
-
+  const goPrevious = useCallback(
+    () => goToSlide(currentSlide - 1),
+    [currentSlide, goToSlide]
+  );
+  const goNext = useCallback(
+    () => goToSlide(currentSlide + 1),
+    [currentSlide, goToSlide]
+  );
   const closePreview = useCallback(() => setActiveIndex(null), []);
 
   const markFailed = useCallback((src) => {
     if (!src) return;
     setFailedImages((previous) => {
       if (previous.has(src)) return previous;
-      return new Set(previous).add(src);
+      const next = new Set(previous);
+      next.add(src);
+      return next;
     });
   }, []);
+
+  useEffect(() => {
+    if (currentSlide >= itemCount) setCurrentSlide(Math.max(0, itemCount - 1));
+  }, [currentSlide, itemCount]);
+
+  useEffect(() => {
+    if (activeIndex !== null && activeIndex >= itemCount) {
+      setActiveIndex(itemCount ? itemCount - 1 : null);
+    }
+  }, [activeIndex, itemCount]);
 
   useEffect(() => {
     if (activeIndex === null) return undefined;
 
     const previousOverflow = document.body.style.overflow;
-
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         closePreview();
       } else if (event.key === 'ArrowLeft') {
         event.preventDefault();
         setActiveIndex((index) =>
-          index === null ? null : (index - 1 + items.length) % items.length
+          index === null ? null : (index - 1 + itemCount) % itemCount
         );
       } else if (event.key === 'ArrowRight') {
         event.preventDefault();
-        setActiveIndex((index) => (index === null ? null : (index + 1) % items.length));
+        setActiveIndex((index) => (index === null ? null : (index + 1) % itemCount));
       }
     };
 
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
-
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [activeIndex, closePreview, items.length]);
+  }, [activeIndex, closePreview, itemCount]);
 
   useEffect(() => {
-    if (activeIndex !== null && activeIndex >= items.length) {
-      setActiveIndex(items.length ? items.length - 1 : null);
-    }
-  }, [activeIndex, items.length]);
+    if (activeIndex !== null) closeButtonRef.current?.focus();
+  }, [activeIndex]);
 
-  if (!items.length) return null;
+  if (!itemCount) return null;
 
   const activeScreenshot = activeIndex === null ? null : items[activeIndex];
 
   const renderFallback = (large = false) => (
     <div className={`${styles.fallback} ${large ? styles.fallbackLarge : ''}`}>
-      <ImageOff size={large ? 32 : 26} strokeWidth={1.5} aria-hidden="true" />
+      <ImageOff size={large ? 32 : 24} strokeWidth={1.5} aria-hidden="true" />
       <span>Screenshot unavailable</span>
     </div>
   );
 
+  // Shortest signed distance from the current slide (supports infinite looping).
+  const getOffset = (index) => {
+    let offset = index - currentSlide;
+    if (offset > itemCount / 2) offset -= itemCount;
+    if (offset < -itemCount / 2) offset += itemCount;
+    return offset;
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      event.key === 'ArrowRight' ? goNext() : goPrevious();
+    }
+  };
+
+  const handlePointerUp = (event) => {
+    if (touchStartX.current === null) return;
+    const delta = event.clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) > 45) (delta < 0 ? goNext : goPrevious)();
+  };
+
+  // Center card opens the lightbox; side cards bring themselves to the center first.
+  const handleCardClick = (index, isActive) => {
+    if (isActive) setActiveIndex(index);
+    else goToSlide(index);
+  };
+
   return (
     <>
-      <div className={styles.carousel}>
-        <button
-          type="button"
-          className={`${styles.arrow} ${styles.arrowPrevious}`}
-          onClick={() => scroll(-1)}
-          aria-label="Show previous screenshot"
-          disabled={items.length < 2}
-        >
-          <ChevronLeft size={21} strokeWidth={1.8} />
-        </button>
+      <section className={styles.gallery} aria-label="Application screenshots">
+        {showHeading && (
+          <div className={styles.heading}>
+            <span className={styles.headingAccent} aria-hidden="true" />
+            <h2>Application Screenshots</h2>
+          </div>
+        )}
 
         <div
-          ref={galleryRef}
-          className={styles.track}
-          aria-label="Application screenshots"
-          tabIndex={0}
-          onKeyDown={(event) => {
-            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-              event.preventDefault();
-              scroll(event.key === 'ArrowRight' ? 1 : -1);
-            }
+          className={styles.carousel}
+          role="region"
+          aria-roledescription="carousel"
+          onKeyDown={handleKeyDown}
+          onPointerDown={(event) => {
+            if (event.pointerType !== 'mouse') touchStartX.current = event.clientX;
+          }}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => {
+            touchStartX.current = null;
           }}
         >
-          {items.map((screenshot, index) => {
-            const imageUnavailable =
-              !screenshot.image || failedImages.has(screenshot.image);
+          <div className={styles.stage} aria-live="off">
+            {items.map((screenshot, index) => {
+              const offset = getOffset(index);
+              const depth = Math.abs(offset);
+              const isVisible = depth <= maxVisibleOffset;
+              const isActive = offset === 0;
+              const imageUnavailable =
+                !screenshot.image || failedImages.has(screenshot.image);
+              const label = screenshot.title ?? `screenshot ${index + 1}`;
 
-            return (
-              <article
-                key={`${screenshot.title ?? 'screenshot'}-${index}`}
-                className={styles.card}
-                data-gallery-item
-              >
-                <button
-                  type="button"
-                  className={styles.imageButton}
-                  onClick={() => setActiveIndex(index)}
-                  aria-label={`Enlarge ${screenshot.title ?? `screenshot ${index + 1}`}`}
+              return (
+                <article
+                  key={`${screenshot.title ?? 'screenshot'}-${index}`}
+                  className={`${styles.card} ${isActive ? styles.cardActive : ''}`}
+                  style={{
+                    '--card-offset': offset,
+                    '--card-depth': depth,
+                    zIndex: 20 - depth,
+                  }}
+                  data-offset={isVisible ? offset : 'hidden'}
+                  aria-hidden={!isVisible}
+                  inert={!isVisible}
                 >
-                  <div className={styles.imageFrame}>
-                    {imageUnavailable ? (
-                      renderFallback()
-                    ) : (
-                      <img
-                        className={styles.image}
-                        src={screenshot.image}
-                        alt={
-                          screenshot.alt ?? screenshot.title ?? 'Application screenshot'
-                        }
-                        loading="lazy"
-                        decoding="async"
-                        draggable="false"
-                        onError={() => markFailed(screenshot.image)}
-                      />
-                    )}
-                  </div>
-                </button>
+                  <button
+                    type="button"
+                    className={styles.device}
+                    onClick={() => handleCardClick(index, isActive)}
+                    aria-label={isActive ? `Enlarge ${label}` : `Show ${label}`}
+                    tabIndex={isVisible ? 0 : -1}
+                  >
+                    <span className={styles.screen}>
+                      {imageUnavailable ? (
+                        renderFallback()
+                      ) : (
+                        <img
+                          className={styles.image}
+                          src={screenshot.image}
+                          alt={
+                            screenshot.alt ?? screenshot.title ?? 'Application screenshot'
+                          }
+                          loading={depth <= 1 ? 'eager' : 'lazy'}
+                          decoding="async"
+                          draggable="false"
+                          onError={() => markFailed(screenshot.image)}
+                        />
+                      )}
+                    </span>
+                  </button>
+                </article>
+              );
+            })}
+          </div>
 
-                <div className={styles.caption}>
-                  <h3 className={styles.title}>
-                    {screenshot.title ?? `Screenshot ${index + 1}`}
-                  </h3>
-
-                  {screenshot.description && (
-                    <p className={styles.description}>{screenshot.description}</p>
-                  )}
-                </div>
-              </article>
-            );
-          })}
+          {itemCount > 1 && (
+            <>
+              <button
+                type="button"
+                className={`${styles.arrow} ${styles.arrowPrevious}`}
+                onClick={goPrevious}
+                aria-label="Show previous screenshot"
+              >
+                <ChevronLeft size={21} strokeWidth={2} />
+              </button>
+              <button
+                type="button"
+                className={`${styles.arrow} ${styles.arrowNext}`}
+                onClick={goNext}
+                aria-label="Show next screenshot"
+              >
+                <ChevronRight size={21} strokeWidth={2} />
+              </button>
+            </>
+          )}
         </div>
 
-        <button
-          type="button"
-          className={`${styles.arrow} ${styles.arrowNext}`}
-          onClick={() => scroll(1)}
-          aria-label="Show next screenshot"
-          disabled={items.length < 2}
-        >
-          <ChevronRight size={21} strokeWidth={1.8} />
-        </button>
-      </div>
+        {itemCount > 1 && (
+          <div className={styles.pagination} role="group" aria-label="Choose screenshot">
+            {items.map((screenshot, index) => (
+              <button
+                key={`${screenshot.title ?? 'screenshot'}-page-${index}`}
+                type="button"
+                className={`${styles.pageDot} ${index === currentSlide ? styles.pageDotActive : ''}`}
+                onClick={() => goToSlide(index)}
+                aria-label={`Show screenshot ${index + 1}: ${screenshot.title ?? 'Preview'}`}
+                aria-current={index === currentSlide ? 'true' : undefined}
+              />
+            ))}
+          </div>
+        )}
+      </section>
 
       {activeScreenshot &&
         createPortal(
@@ -199,13 +261,12 @@ function ScreenshotGallery({ screenshots = [] }) {
                   <span className={styles.lightboxEyebrow}>APPLICATION PREVIEW</span>
                   <h2>{activeScreenshot.title ?? 'Screenshot preview'}</h2>
                 </div>
-
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   className={styles.closeButton}
                   onClick={closePreview}
                   aria-label="Close preview"
-                  autoFocus
                 >
                   <X size={21} />
                 </button>
@@ -234,27 +295,25 @@ function ScreenshotGallery({ screenshots = [] }) {
                 </p>
               )}
 
-              {items.length > 1 && (
+              {itemCount > 1 && (
                 <div className={styles.lightboxNavigation}>
                   <button
                     type="button"
                     className={styles.closeButton}
                     onClick={() =>
-                      setActiveIndex((index) => (index - 1 + items.length) % items.length)
+                      setActiveIndex((index) => (index - 1 + itemCount) % itemCount)
                     }
                     aria-label="Previous preview"
                   >
                     <ChevronLeft size={20} />
                   </button>
-
                   <span>
-                    {activeIndex + 1} / {items.length}
+                    {activeIndex + 1} / {itemCount}
                   </span>
-
                   <button
                     type="button"
                     className={styles.closeButton}
-                    onClick={() => setActiveIndex((index) => (index + 1) % items.length)}
+                    onClick={() => setActiveIndex((index) => (index + 1) % itemCount)}
                     aria-label="Next preview"
                   >
                     <ChevronRight size={20} />

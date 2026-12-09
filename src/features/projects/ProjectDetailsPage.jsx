@@ -9,6 +9,7 @@ import {
   AlertTriangle,
   TrendingUp,
   ArrowUpRight,
+  Sparkles,
 } from 'lucide-react';
 
 import { useApi } from '../../hooks/useApi';
@@ -17,7 +18,7 @@ import PageContainer from '../../components/layout/PageContainer';
 import Section from '../../components/layout/Section';
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
-import { TechBadge, LoadingState, ErrorState, CTABanner } from '../../components/common';
+import { LoadingState, ErrorState, CTABanner } from '../../components/common';
 import { GithubIcon } from '../../components/common/BrandIcons';
 import { SlideUp, FadeIn, Stagger, StaggerItem } from '../../components/animation';
 
@@ -39,6 +40,20 @@ function splitTitle(title = '') {
     lead: words.join(' '),
     last,
   };
+}
+
+function splitOverview(content = '') {
+  return String(content)
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+}
+
+function normalizeTechnology(name = '') {
+  return String(name)
+    .toLowerCase()
+    .replace(/\.js\b/g, '')
+    .replace(/[^a-z0-9]+/g, '');
 }
 
 function ProjectPreviewPlaceholder({ title, slug }) {
@@ -266,11 +281,30 @@ function ProjectDetailsPage() {
    * Preserve screenshot titles and descriptions from the backend.
    * Add image paths from the frontend mapping by array position.
    */
-  const screenshots = (project.screenshots ?? []).map((screenshot, index) => ({
+  const projectScreenshots = (project.screenshots ?? []).map((screenshot, index) => ({
     ...screenshot,
     image: projectVisuals.screenshots[index]?.image ?? null,
     alt: projectVisuals.screenshots[index]?.alt ?? screenshot.title ?? project.title,
   }));
+  const extraScreenshots = (projectVisuals.screenshots ?? [])
+    .slice(projectScreenshots.length)
+    .map((screenshot) => ({
+      ...screenshot,
+      description: '',
+    }));
+  const screenshots = [...projectScreenshots, ...extraScreenshots];
+  const techStackItems = [...(project.techStackDetailed ?? [])];
+  const detailedTechNames = new Set(
+    techStackItems.map((item) => normalizeTechnology(item.name))
+  );
+
+  (project.technologies ?? []).forEach((name) => {
+    const normalizedName = normalizeTechnology(name);
+    if (normalizedName && !detailedTechNames.has(normalizedName)) {
+      detailedTechNames.add(normalizedName);
+      techStackItems.push({ name, role: 'Technology' });
+    }
+  });
 
   const { lead, last } = splitTitle(project.title);
 
@@ -280,7 +314,7 @@ function ProjectDetailsPage() {
       id: 'features',
       label: 'Features',
     },
-    project.techStackDetailed?.length && {
+    techStackItems.length && {
       id: 'tech-stack',
       label: 'Tech Stack',
     },
@@ -310,7 +344,7 @@ function ProjectDetailsPage() {
 
         <div className={styles.heroInner}>
           <div className={styles.heroContent}>
-            <FadeIn>
+            <FadeIn className={styles.heroMeta}>
               <Button
                 to="/projects"
                 variant="ghost"
@@ -320,6 +354,12 @@ function ProjectDetailsPage() {
               >
                 Back to Projects
               </Button>
+              {project.featured && (
+                <span className={styles.featuredBadge}>
+                  <Sparkles size={13} aria-hidden="true" />
+                  Featured Project
+                </span>
+              )}
             </FadeIn>
 
             {project.eyebrow && (
@@ -378,14 +418,6 @@ function ProjectDetailsPage() {
               </a>
             </FadeIn>
 
-            {project.technologies?.length > 0 && (
-              <div className={styles.techRow}>
-                {project.technologies.map((tech) => (
-                  <TechBadge key={tech}>{tech}</TechBadge>
-                ))}
-              </div>
-            )}
-
             {project.stats?.length > 0 && (
               <Stagger className={styles.statRow}>
                 {project.stats.map((stat, index) => {
@@ -417,6 +449,8 @@ function ProjectDetailsPage() {
                   src={projectVisuals.hero}
                   alt={`${project.title} application preview`}
                   className={styles.previewImage}
+                  loading="eager"
+                  decoding="async"
                   onError={() => setHeroImageFailed(true)}
                 />
               </div>
@@ -454,7 +488,11 @@ function ProjectDetailsPage() {
               Project <span className={styles.highlight}>Overview</span>
             </h2>
 
-            <p className={styles.overviewText}>{project.overviewDetails}</p>
+            <div className={styles.overviewText}>
+              {splitOverview(project.overviewDetails).map((paragraph, index) => (
+                <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>
+              ))}
+            </div>
 
             {project.goal && (
               <Card padding="md" className={styles.goalCard}>
@@ -483,18 +521,18 @@ function ProjectDetailsPage() {
       </Section>
 
       {/* TECHNOLOGY STACK */}
-      {project.techStackDetailed?.length > 0 && (
+      {techStackItems.length > 0 && (
         <Section id="tech-stack" background="secondary">
           <h2 className={styles.sectionTitle}>Technology Stack</h2>
 
-          <TechStackDetailGrid items={project.techStackDetailed} />
+          <TechStackDetailGrid items={techStackItems} />
         </Section>
       )}
 
       {/* SCREENSHOTS */}
       {screenshots.length > 0 && (
         <Section id="screenshots">
-          <h2 className={styles.sectionTitle}>Application Screenshots</h2>
+          <h2 className={styles.sectionTitle}>{project.visualsLabel ?? 'Application Screenshots'}</h2>
           <ScreenshotGallery screenshots={screenshots} />
         </Section>
       )}

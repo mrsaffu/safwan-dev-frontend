@@ -1,17 +1,23 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, CheckSquare } from 'lucide-react';
-import Card from '../../../components/ui/Card';
-import IconButton from '../../../components/ui/IconButton';
+import {
+  BarChart3,
+  ChevronLeft,
+  ChevronRight,
+  Database,
+  MapPin,
+  ShieldCheck,
+  Users,
+  Workflow,
+} from 'lucide-react';
 import { Stagger, StaggerItem } from '../../../components/animation';
 import styles from './FeaturesCarousel.module.css';
 
-const PAGE_SIZE = 4;
+const PAGE_SIZE = 3;
+const FEATURE_ICONS = [MapPin, ShieldCheck, Users, Workflow, BarChart3, Database];
 
 /**
- * FeaturesCarousel — key features shown 4 at a time with prev/next
- * controls and numbered page indicators, matching the reference's "Key
- * Features ... 01 02 03 04" layout. Falls back to a plain grid (no
- * controls) when there's only one page.
+ * FeaturesCarousel — key features shown three at a time with keyboard-
+ * accessible previous/next controls and page indicators.
  */
 function FeaturesCarousel({ features = [] }) {
   const [page, setPage] = useState(0);
@@ -27,54 +33,62 @@ function FeaturesCarousel({ features = [] }) {
   }
 
   return (
-    <div>
+    <div className={styles.carousel}>
       {totalPages > 1 && (
-        <div className={styles.controls}>
-          <div className={styles.pageDots} aria-hidden="true">
-            {Array.from({ length: totalPages }).map((_, index) => (
-              <span
-                key={index}
-                className={`${styles.dot} ${index === page ? styles.dotActive : ''}`}
-              >
-                {String(index + 1).padStart(2, '0')}
-              </span>
-            ))}
-          </div>
-          <div className={styles.arrows}>
-            <IconButton
-              size="sm"
-              aria-label="Previous features"
-              onClick={() => goTo(page - 1)}
-            >
-              <ChevronLeft size={16} />
-            </IconButton>
-            <IconButton
-              size="sm"
-              variant="solid"
-              aria-label="Next features"
-              onClick={() => goTo(page + 1)}
-            >
-              <ChevronRight size={16} />
-            </IconButton>
-          </div>
-        </div>
+        <button
+          type="button"
+          className={`${styles.arrow} ${styles.arrowPrevious}`}
+          onClick={() => goTo(page - 1)}
+          aria-label="Previous features"
+        >
+          <ChevronLeft size={19} />
+        </button>
       )}
 
       <Stagger className={styles.grid} key={page}>
-        {visible.map((feature) => (
-          <StaggerItem key={feature.title}>
-            <Card padding="md" className={styles.card}>
-              <span className={styles.icon} aria-hidden="true">
-                <CheckSquare size={18} />
-              </span>
-              <div>
-                <h4 className={styles.title}>{feature.title}</h4>
-                <p className={styles.description}>{feature.description}</p>
-              </div>
-            </Card>
-          </StaggerItem>
-        ))}
+        {visible.map((feature, index) => {
+          const Icon = FEATURE_ICONS[(start + index) % FEATURE_ICONS.length];
+
+          return (
+            <StaggerItem key={feature.title}>
+              <article className={styles.card}>
+                <span className={styles.icon} aria-hidden="true">
+                  <Icon size={30} strokeWidth={1.8} />
+                </span>
+                <div>
+                  <h4 className={styles.title}>{feature.title}</h4>
+                  <p className={styles.description}>{feature.description}</p>
+                </div>
+              </article>
+            </StaggerItem>
+          );
+        })}
       </Stagger>
+
+      {totalPages > 1 && (
+        <>
+          <button
+            type="button"
+            className={`${styles.arrow} ${styles.arrowNext}`}
+            onClick={() => goTo(page + 1)}
+            aria-label="Next features"
+          >
+            <ChevronRight size={19} />
+          </button>
+          <div className={styles.pagination} role="group" aria-label="Feature pages">
+            {Array.from({ length: totalPages }).map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                className={`${styles.dot} ${index === page ? styles.dotActive : ''}`}
+                onClick={() => goTo(index)}
+                aria-label={`Show feature page ${index + 1}`}
+                aria-current={index === page ? 'true' : undefined}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }
